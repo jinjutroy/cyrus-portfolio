@@ -1,6 +1,6 @@
 # Cyrus portfolio · The Yen Line 3D
 
-**Bùi Ngọc Yên (Cyrus), Frontend Engineer.** 5 years of ReactJS, NextJS and TypeScript, from marketing sites
+**Bùi Ngọc Yên, Frontend Engineer.** 5 years of ReactJS, NextJS and TypeScript, from marketing sites
 for global game titles at Gameloft to AI-assisted ad tech at Knorex. Ho Chi Minh City, Vietnam.
 
 This portfolio is a small 3D island you can ride: a metro line runs from my hometown village, through my junior
