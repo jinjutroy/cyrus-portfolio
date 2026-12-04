@@ -426,3 +426,6 @@ footer.band{padding-block:24px}
 
 /* phones: the four contact buttons sit in a tidy 2 x 2 grid instead of one wrapping alone */
 @media(max-width:479px){.cta-row{display:grid;grid-template-columns:1fr 1fr}.cta-row .btn{justify-content:center;text-align:center;padding-inline:10px}}
+
+/* a dialog's own scrolling never hands over to the page behind it */
+dialog.pd,.pd .pd-in{overscroll-behavior:contain}
