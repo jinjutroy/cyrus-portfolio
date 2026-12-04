@@ -1,7 +1,40 @@
 # Cyrus portfolio · The Yen Line 3D
 
-Yen's portfolio: ride a 3D metro from the hometown village into the city.
-Vite + three.js (r128, Lite graphics), plain JavaScript.
+**Bùi Ngọc Yên (Cyrus), Frontend Engineer.** 5 years of ReactJS, NextJS and TypeScript, from marketing sites
+for global game titles at Gameloft to AI-assisted ad tech at Knorex. Ho Chi Minh City, Vietnam.
+
+This portfolio is a small 3D island you can ride: a metro line runs from my hometown village, through my junior
+years and Gameloft, to Knorex, and on to the airport, where the next stop is your team.
+
+**[▶ Open the live portfolio](https://claude.ai/artifact/6uTnWPkrBMJWGE3feE3KXK)** ·
+[Email](mailto:buingocyen055@gmail.com) ·
+[LinkedIn](https://www.linkedin.com/in/buingocyen055/) ·
+[CV (PDF)](https://drive.google.com/file/d/1CcoU5RMzpS9oyMC0hWiPdypROHNNLCW1/view?usp=sharing)
+
+![The Yen Line 3D: the hometown station](docs/hero.jpg)
+
+| Gameloft at sunset | Knorex at night |
+|---|---|
+| ![Gameloft station at sunset](docs/gameloft-sunset.jpg) | ![Knorex station at night](docs/knorex-night.jpg) |
+| **Last stop: your team** | **Recruiter quick view** |
+| ![The last stop and the airport](docs/your-team.jpg) | ![Recruiter quick view](docs/recruiter.jpg) |
+
+<p align="center"><img src="docs/mobile.jpg" alt="The portfolio on a phone" width="300"></p>
+
+## What is in it
+
+- **Ride the line:** five stations, each a chapter of my career, with a station card, project tabs and tickets that
+  get a "Y" stamp as the train passes. Auto tour, cab view, drag to look around, Ctrl + scroll to zoom.
+- **A living city:** day, sunset and night skies that follow the visitor's clock, light rain, traffic, a ferry,
+  patrol cars, a lighthouse beacon and a plane that takes off and lands at the last stop.
+- **Recruiter quick view:** summary, contact buttons, work history drawn as a metro line, top projects and skills,
+  all readable without the 3D.
+- **Light and accessible:** the 3D loads only when the map is on screen and pauses when it is covered; lighter
+  graphics on phones; keyboard controls and reduced-motion support.
+- **Findable:** recruiter content is pre-rendered into the HTML, with schema.org data, Open Graph and an `llms.txt`
+  profile for AI assistants.
+
+**Built with:** Vite, three.js, plain JavaScript, zustand (vanilla store), Be Vietnam Pro.
 
 ## Run
 
