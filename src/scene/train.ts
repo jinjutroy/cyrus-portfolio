@@ -25,16 +25,16 @@ export function buildTrain(ctx: Ctx) {
     }
     sc.add(car); cars.push(car);
   }
-  const LEN = curve.getLength(), ACC = 6, VMAX = 15;
+  const LEN = curve.getLength(), ACC = 3.5, VMAX = 10;
   /** pos/target: now and the end of the ride; s0: where the ride began; legs: stops still ahead; wait: dwell left at a stop */
   const m: { pos: number; target: number; dir: number; tm: Move | null; s0: number; legs: number[]; wait: number } = { pos: ctx.SU[0], target: ctx.SU[0], dir: 0, tm: null, s0: ctx.SU[0], legs: [], wait: 0 };
-  const DWELL = .6;
+  const DWELL = 1.1;
   const startMove = (to: number, quick = false) => {
     // the ride is always shown, even with reduced motion: the visitor asked for it, and the camera follows the train
     const D = Math.abs(to - m.pos) * LEN; if (D < .01) { m.pos = to; m.tm = null; return; }
-    // long trips (for example back to the first stop) run faster, so no ride takes much more than ~6 s
-    // a ride with stops on the way runs each leg briskly, so the whole trip stays short
-    const vmax = Math.max(VMAX, D / (quick ? 1.2 : 5)), acc = Math.max(ACC, vmax / (quick ? .8 : 1.3));
+    // an unhurried ride: gentle start and braking; only long hops speed up, so one ride stays under ~9 s
+    // a ride with stops on the way keeps each leg to ~4 s, so the whole trip from the first stop stays around 20 s
+    const vmax = Math.max(VMAX, D / (quick ? 3 : 7)), acc = Math.max(ACC, vmax / (quick ? 1.6 : 2.4));
     const ta = Math.min(vmax / acc, Math.sqrt(D / acc)), v = acc * ta, tc = Math.max(0, (D - acc * ta * ta) / v);
     m.dir = Math.sign(to - m.pos);
     m.tm = { s0: m.pos, dir: Math.sign(to - m.pos), D, ta, tc, v, acc, T: 2 * ta + tc, t: 0 };
