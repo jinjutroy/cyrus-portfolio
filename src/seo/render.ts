@@ -54,9 +54,10 @@ export const mailHTML = (p: Profile) => `<span>${fact(p, 'Email').value}</span><
 export const skillsHTML = (p: Profile) => p.skillGroups.map(g => `<div><dt>${g.name}</dt><dd>${g.items.map(x => `<span class="chip">${x}</span>`).join('')}</dd></div>`).join('');
 
 const PINI = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>';
-export const experienceHTML = (p: Profile) => p.experience.map(e =>
-  `<li${e.end ? '' : ' class="now"'}><p class="when"><span class="d"><time datetime="${e.start}">${e.dates.split(' to ')[0]}</time> to ${e.end ? `<time datetime="${e.end}">${e.dates.split(' to ')[1]}</time>` : 'now'}</span><button class="link map" type="button" data-i="${e.station}" data-j="${e.tab || 0}">${PINI}On the map</button></p><h4>${e.title} <span>· ${e.company}</span></h4><p>${e.summary}</p></li>`).join('')
-  + `<li class="edu"><p class="when">${p.education.dates}</p><h4>${p.education.field} <span>· ${p.education.school}</span></h4></li>`;
+/** a metro line down the middle: stops alternate left and right, each date sits across the line from its card */
+export const experienceHTML = (p: Profile) => p.experience.map((e, k) =>
+  `<li class="${k % 2 ? 'r' : 'l'}${e.end ? '' : ' now'}" style="--row:${k + 1}"><p class="when"><time datetime="${e.start}">${e.dates.split(' to ')[0]}</time> to ${e.end ? `<time datetime="${e.end}">${e.dates.split(' to ')[1]}</time>` : 'now'}</p><div class="xc"><h4>${e.title} <span>· ${e.company}</span></h4><p>${e.summary}</p><button class="link map" type="button" data-i="${e.station}" data-j="${e.tab || 0}">${PINI}See on the map</button></div></li>`).join('')
+  + `<li class="${p.experience.length % 2 ? 'r' : 'l'} edu" style="--row:${p.experience.length + 1}"><p class="when">${p.education.dates}</p><div class="xc"><h4>${p.education.field} <span>· ${p.education.school}</span></h4></div></li>`;
 
 /** small cards with what a recruiter scans (name, company, years, one line, stack); the full story opens in a dialog */
 export const projectsHTML = (stations: Station[]) => projectsOf(stations).map((x, k) =>

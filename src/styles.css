@@ -256,3 +256,31 @@ h2,h3{letter-spacing:-.005em}
 footer.band{padding-block:24px}
 .foot .thanks{padding-bottom:14px}
 .foot .copy{padding-top:10px}
+
+/* experience: a metro line down the middle, stops alternate left and right, dates across the line */
+.xp{margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+.xp .exp{list-style:none;margin:16px 0 0;padding:0;position:relative}
+.xp .exp::before{content:"";position:absolute;top:6px;bottom:6px;left:8px;width:4px;border-radius:2px;background:var(--jade)}
+.xp .exp li{position:relative;padding:0 0 14px 32px}
+.xp .exp li::before{content:"";position:absolute;left:2px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--bg);border:3px solid var(--jade)}
+.xp .exp li.now::before{background:var(--jade);box-shadow:0 0 0 5px color-mix(in srgb,var(--jade) 22%,transparent)}
+.xp .exp li.edu::before{border-style:dashed}
+.xp .when{margin:0 0 6px;font-size:13px;font-weight:700;color:var(--jade-ink);display:block}
+.xp .xc{background:color-mix(in srgb,var(--jade) 4%,var(--bg));border:1px solid var(--line);border-radius:14px;padding:12px 16px;transition:border-color .2s ease,box-shadow .2s ease}
+.xp .xc:hover{border-color:color-mix(in srgb,var(--jade) 45%,transparent);box-shadow:0 6px 18px rgba(0,0,0,.06)}
+.xp .xc h4{margin:0 0 4px;font-size:15px}.xp .xc h4 span{font-weight:500;color:var(--mute)}
+.xp .xc p{margin:0;font-size:14px;line-height:1.45;color:var(--mute)}
+.xp .xc .map{margin:6px 0 0;min-height:0;font-size:12px;display:inline-flex;gap:4px;align-items:center;text-decoration:none}
+.xp .xc .map:hover{text-decoration:underline}
+@media(min-width:821px){
+ .xp .exp::before{left:calc(50% - 2px)}
+ /* each stop is one row: [left side][the line][right side]; the card takes one side, the date the other */
+ .xp .exp li{padding:0 0 14px;display:grid;grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr);align-items:start}
+ .xp .exp li::before{left:calc(50% - 8px);top:12px}
+ .xp .exp li.l .xc{grid-column:1;grid-row:1}.xp .exp li.l .when{grid-column:3;grid-row:1}
+ .xp .exp li.r .xc{grid-column:3;grid-row:1}.xp .exp li.r .when{grid-column:1;grid-row:1;text-align:right}
+ .xp .when{margin:9px 0 0;font-size:14px}
+ .xp .xc{position:relative}
+ .xp .exp li .xc::after{content:"";position:absolute;top:19px;width:28px;height:2px;background:color-mix(in srgb,var(--jade) 45%,transparent)}
+ .xp .exp li.l .xc::after{right:-29px}.xp .exp li.r .xc::after{left:-29px}
+}
