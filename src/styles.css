@@ -423,3 +423,6 @@ footer.band{padding-block:24px}
 @media(prefers-reduced-motion:reduce){.pd.side[open]{animation:none}}
 .pd .pd-tabs{margin:12px 0 14px;gap:6px;flex-wrap:nowrap;overflow-x:auto}.pd .pd-tabs .tab{flex:none;min-height:32px;padding:4px 12px;font-size:13px;white-space:nowrap}
 .pd .pd-tabs .tab[aria-selected=true]{background:var(--c,var(--jade));border-color:var(--c,var(--jade));color:#fff}
+
+/* in-page links (for example #recruiters) glide too */
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}

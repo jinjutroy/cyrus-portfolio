@@ -14,21 +14,23 @@ export function mountXpLine(list: HTMLElement) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
     list.classList.add('xp-static'); stops().forEach(li => li.classList.add('on')); return;
   }
-  let shown = -1, raf = 0;
-  const draw = () => {
-    raf = 0;
-    const r = list.getBoundingClientRect(), vh = innerHeight;
-    const p = Math.min(1, Math.max(0, (vh * .8 - r.top) / (r.height + vh * .4)));
-    if (Math.abs(p - shown) < .0005) return; shown = p;
-    const rr = rail.getBoundingClientRect(), y = p * rr.height;
-    fill.style.transform = `scaleY(${p})`;
+  // the car eases toward the scroll position (no jumps), and stops lighting up as it passes them
+  let goal = 0, shown = -1, raf = 0, last = 0;
+  const measure = () => { const r = list.getBoundingClientRect(), vh = innerHeight; goal = Math.min(1, Math.max(0, (vh * .8 - r.top) / (r.height + vh * .4))); };
+  const draw = (now: number) => {
+    const dt = Math.min(.05, (now - last) / 1000 || .016); last = now;
+    measure();
+    const p = shown < 0 ? goal : shown + (goal - shown) * (1 - Math.exp(-dt * 7));
+    shown = Math.abs(goal - p) < .0008 ? goal : p;
+    const rr = rail.getBoundingClientRect(), y = shown * rr.height;
+    fill.style.transform = `scaleY(${shown})`;
     car.style.transform = `translate(-50%, ${y}px)`;
-    car.classList.toggle('park', p <= 0 || p >= 1);
-    // a stop lights up once the car (its middle) has reached the stop's dot
+    car.classList.toggle('park', shown <= 0 || shown >= 1);
     for (const li of stops()) li.classList.toggle('on', li.getBoundingClientRect().top + 14 - rr.top <= y + 1);
+    raf = shown === goal ? 0 : requestAnimationFrame(draw);
   };
-  const ask = () => { if (!raf) raf = requestAnimationFrame(draw); };
-  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', () => { shown = -1; ask(); });
-  new ResizeObserver(() => { shown = -1; ask(); }).observe(list);
-  draw();
+  const ask = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(draw); } };
+  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask);
+  new ResizeObserver(ask).observe(list);
+  draw(performance.now());
 }
