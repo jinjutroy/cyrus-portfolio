@@ -6,7 +6,7 @@ for global game titles at Gameloft to AI-assisted ad tech at Knorex. Ho Chi Minh
 This portfolio is a small 3D island you can ride: a metro line runs from my hometown village, through my junior
 years and Gameloft, to Knorex, and on to the airport, where the next stop is your team.
 
-**[▶ Open the live portfolio](https://claude.ai/artifact/6uTnWPkrBMJWGE3feE3KXK)** ·
+**[▶ Open the live portfolio](https://jinjutroy.github.io/cyrus-portfolio/)** ·
 [Email](mailto:buingocyen055@gmail.com) ·
 [LinkedIn](https://www.linkedin.com/in/buingocyen055/) ·
 [CV (PDF)](https://drive.google.com/file/d/1CcoU5RMzpS9oyMC0hWiPdypROHNNLCW1/view?usp=sharing)
@@ -93,5 +93,6 @@ Per-frame values (train position on the track, camera angles) stay inside the sc
 `index.html` at build time, and emits `robots.txt`, `sitemap.xml` and `llms.txt` (a plain-text profile for AI assistants).
 The HTML for those parts comes from `src/seo/render.js`, shared with the page at runtime.
 
-- Public address: `https://cyrus.chieuministudio.com/` by default, change with `SITE_URL=https://… npm run build`.
+- Live on GitHub Pages: every push to `main` builds and deploys `https://jinjutroy.github.io/cyrus-portfolio/` (`.github/workflows/pages.yml`).
+- Public address for a local build: `https://cyrus.chieuministudio.com/` by default, change with `SITE_URL=https://… npm run build`.
 - Cloudflare Web Analytics: `CF_ANALYTICS_TOKEN=… npm run build` adds the cookie-free beacon.
