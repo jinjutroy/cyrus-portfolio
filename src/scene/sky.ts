@@ -24,7 +24,17 @@ export function buildSky(ctx: Ctx, store: AppStore, heroEl: HTMLElement) {
   for (let i = 0; i < 700; i++) { const th = rnd() * Math.PI * 2, ph = rnd() * 1.35, r = 160; sp.push(Math.cos(th) * Math.sin(ph) * r, Math.cos(ph) * r * .6 + 10, Math.sin(th) * Math.sin(ph) * r); }
   sg.setAttribute('position', new T.Float32BufferAttribute(sp, 3));
   const starM = new T.PointsMaterial({ color: 0xffffff, size: 2, sizeAttenuation: false, transparent: true, opacity: 0, fog: false, depthWrite: false }); sc.add(new T.Points(sg, starM));
-  const moon = new T.Mesh(new T.SphereGeometry(4, 20, 20), new T.MeshBasicMaterial({ color: 0xf4f1de, fog: false, transparent: true, opacity: 0 })); sc.add(moon);
+  // the moon: a soft disc with a few darker seas and a glow, drawn once into a small canvas (no random numbers used)
+  const mc = document.createElement('canvas'); mc.width = mc.height = 128;
+  { const g = mc.getContext('2d')!, glow = g.createRadialGradient(64, 64, 18, 64, 64, 64);
+    glow.addColorStop(0, 'rgba(255,248,220,.55)'); glow.addColorStop(.45, 'rgba(200,215,255,.16)'); glow.addColorStop(1, 'rgba(200,215,255,0)');
+    g.fillStyle = glow; g.fillRect(0, 0, 128, 128);
+    const disc = g.createRadialGradient(58, 58, 4, 64, 64, 22); disc.addColorStop(0, '#fffdf2'); disc.addColorStop(1, '#ebe6cf');
+    g.fillStyle = disc; g.beginPath(); g.arc(64, 64, 22, 0, Math.PI * 2); g.fill();
+    g.fillStyle = 'rgba(170,165,145,.35)'; for (const [x, y, r] of [[57, 58, 6], [70, 66, 4.5], [62, 73, 3.5], [72, 55, 2.5]]) { g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); } }
+  const moonTex = new T.CanvasTexture(mc);
+  const moon = new T.Sprite(new T.SpriteMaterial({ map: moonTex, fog: false, transparent: true, opacity: 0, depthWrite: false, depthTest: false })); moon.scale.setScalar(30); moon.renderOrder = 5; sc.add(moon);
+  const mf = new T.Vector3(), mu = new T.Vector3(), mr = new T.Vector3();
   const cloudM = new T.MeshStandardMaterial({ color: 0xffffff, roughness: 1, transparent: true, opacity: .5, depthWrite: false }), clouds: THREE.Group[] = [];
   for (let i = 0; i < 10; i++) {
     const g = new T.Group(), n = 5 + Math.floor(rnd() * 4), m = cloudM.clone();
@@ -84,7 +94,9 @@ export function buildSky(ctx: Ctx, store: AppStore, heroEl: HTMLElement) {
     const nf = a[8] + (b[8] - a[8]) * t; (water.material as THREE.MeshStandardMaterial).color.setHex(mixC(a[9], b[9], t)).convertSRGBToLinear();
     const isDay = h >= 6 && h < 18.6, ang = isDay ? (h - 6) / 12.6 * Math.PI : ((h + 24 - 18.6) % 24) / 11.4 * Math.PI;
     sunL.position.set(-Math.cos(ang) * 48 + camT.x, Math.max(9, Math.sin(ang) * 48), 16 + camT.z); sunL.target.position.copy(camT); sunL.shadow.radius = isDay ? 2 : 5;
-    ctx.nf = nf; starM.opacity = nf; moon.material.opacity = isDay ? 0 : nf; moon.visible = !isDay; moon.position.copy(sunL.position).sub(camT).multiplyScalar(2.6).add(camT);
+    ctx.nf = nf; starM.opacity = nf; moon.material.opacity = isDay ? 0 : nf * (1 - .7 * wet); moon.visible = !isDay && nf > .02;
+    // the moon hangs near the top of the view, wherever the camera looks (the map often fills the frame, so it is drawn over it)
+    if (moon.visible) { cam.getWorldDirection(mf); mr.crossVectors(mf, cam.up).normalize(); mu.crossVectors(mr, mf).normalize(); moon.position.copy(cam.position).addScaledVector(mf, 190).addScaledVector(mu, 190 * Math.tan(cam.fov * Math.PI / 360) * (cam.aspect < 1.1 ? .82 : .74)).addScaledVector(mr, 190 * Math.tan(cam.fov * Math.PI / 360) * cam.aspect * (cam.aspect < 1.1 ? .74 : .12)); }
     sunBall.visible = halo.visible = isDay; sunBall.position.copy(sunL.position).sub(camT).multiplyScalar(2.6).add(camT); halo.position.copy(sunBall.position); halo.material.opacity = (1 - nf) * (1 - wet); if (wet > .6) sunBall.visible = halo.visible = false;
     sunBall.material.color.setHex(mixC(0xfff3c4, 0xff9a5a, Math.min(1, Math.abs(h - 12.3) / 6.3) ** 3)).convertSRGBToLinear();
     blds.forEach(m => m.emissiveIntensity = nf * 2.4); lamp.intensity = nf * 2.2;
