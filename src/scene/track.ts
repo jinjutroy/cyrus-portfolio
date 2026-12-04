@@ -9,7 +9,7 @@ export function buildTrack(ctx: Core, stations: Station[]) {
   add(new T.CylinderGeometry(41, 43, 2, 64), M(0xf0d8a8), 0, -0.8, 0, false);
   const grassMesh = add(new T.CylinderGeometry(38, 40, 1.4, 64), M(0x8fcf7e), 0, 0.1, 0, false);
 
-  const ctrl = ([[-96, 1.6, 10], [-82, 1.6, 2], [-68, 1.8, -6], [-54, 2.6, -3], [-42, 3.6, 2], [-30, 4.2, 5], [-17, 4.4, 13], [-2, 4.4, 17], [16, 4.2, 9], [18, 4.2, -4], [26, 4.2, -15], [42, 3.9, -15], [58, 3.4, -12], [72, 2.6, -9], [84, 2, -6]] as [number, number, number][]).map(([x, y, z]) => new T.Vector3(x, y, z));
+  const ctrl = ([[-96, 1.6, 10], [-82, 1.6, 2], [-68, 1.8, -6], [-54, 2.6, -3], [-42, 3.6, 2], [-30, 4.2, 5], [-17, 4.4, 13], [-2, 4.4, 17], [12, 4.3, 13], [18, 4.2, 2], [20, 4.2, -10], [28, 4.2, -17], [34, 4.1, -10], [36, 4, 0], [46, 3.6, 4], [62, 3.1, 2], [74, 2.5, -3], [84, 2, -6]] as [number, number, number][]).map(([x, y, z]) => new T.Vector3(x, y, z));
   const curve = new T.CatmullRomCurve3(ctrl, false, 'catmullrom', 0.5);
   const gapU = 3.8 / curve.getLength(); // spacing between train cars, in curve units
   const SP = curve.getSpacedPoints(3000);

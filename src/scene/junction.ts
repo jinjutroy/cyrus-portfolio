@@ -2,13 +2,13 @@ import type * as THREE from 'three';
 import type { Ctx } from './ctx.js';
 
 /**
- * The junction on the bridge before the last station: one faded branch runs off over the sea and fades out
+ * The junction in the city between Knorex and the last station: one faded branch runs off over the sea and fades out
  * (another possible direction); the main line on to "Your team" and the airport is the one this journey takes.
  * When the train sets off for the last stop, the signal turns green and that line lights up in emerald.
  */
 export function buildJunction(ctx: Ctx) {
   const { T, sc, M, curve, SU, gapU: gap } = ctx;
-  const J = SU[SU.length - 1] - gap * 5.4, P = curve.getPointAt(J), tg = curve.getTangentAt(J);
+  const J = SU[SU.length - 1] - gap * 2.6, P = curve.getPointAt(J), tg = curve.getTangentAt(J);
   const yaw = Math.atan2(tg.x, tg.z);
   const g = new T.Group(); sc.add(g);
 

@@ -55,10 +55,7 @@
     "color": "#7a5cc8",
     "title": "Gameloft, WMT Frontend Developer",
     "subtitle": "10/2023 to 12/2025 · marketing sites for global game titles",
-    "anchor": [
-      18,
-      3
-    ],
+    "anchor": [9, 14],
     "clearRadius": 8,
     "building": "kit",
     "roofSign": "Gameloft",
@@ -121,10 +118,7 @@
     "color": "#ffc23d",
     "title": "Knorex, Software Engineer II",
     "subtitle": "01/2026 to now",
-    "anchor": [
-      23,
-      -12
-    ],
+    "anchor": [19, -4],
     "clearRadius": 5,
     "project": true,
     "summary": "Sole engineer rebuilding the ad creative Designer as an embeddable widget, with a multi-agent AI workflow",
@@ -145,7 +139,7 @@
     "short": "Hello",
     "color": "#e2412f",
     "title": "Next stop: your team",
-    "anchor": [65, -11],
+    "anchor": [34.5, -9],
     "clearRadius": 5,
     "body": "<p>This is where I work today: 5 years of frontend across game marketing sites, web apps and dashboards, and ad tech. The line does not end here. The track runs on to the airport, where your team and I take off together. If your team builds fast, polished web products with ReactJS, NextJS and TypeScript, let's talk.</p><p class=\"cta\"><a class=\"btn pri\" href=\"mailto:buingocyen055@gmail.com\">Email me</a><a class=\"btn\" href=\"https://www.linkedin.com/in/buingocyen055/\" target=\"_blank\" rel=\"noopener\">LinkedIn</a><a class=\"btn\" href=\"https://drive.google.com/file/d/1CcoU5RMzpS9oyMC0hWiPdypROHNNLCW1/view?usp=sharing\" target=\"_blank\" rel=\"noopener\">View CV</a></p>"
   }
