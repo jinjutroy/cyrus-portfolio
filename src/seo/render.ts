@@ -31,13 +31,15 @@ export interface ProjectItem { t: string; d?: string; url?: string; i: number; j
 const years = (s: Station) => { const y = (s.subtitle || '').match(/\d{4}|now/g) || []; return y.slice(0, 2).join(' – '); };
 
 export function projectsOf(stations: Station[]) {
-  const out: ProjectItem[] = [];
+  // newest company first; inside a company, its projects keep their order (the one led comes first)
+  const groups: ProjectItem[][] = [];
   stations.forEach((s, i) => {
-    const base = { i, co: s.name, yrs: years(s), color: s.color };
+    const base = { i, co: s.name, yrs: years(s), color: s.color }, out: ProjectItem[] = [];
     if (s.project) out.push({ ...base, t: s.projectTitle || s.title, d: s.summary, url: s.url, j: 0, tech: s.tech || [], body: s.body || '' });
     (s.tabs || []).forEach((t, j) => { if (t.project) out.push({ ...base, t: t.detailTitle || t.name, d: t.summary, url: t.url, j, tech: t.tech || [], body: t.body }); });
+    groups.push(out);
   });
-  return out.reverse();
+  return groups.reverse().flat();
 }
 
 /** intro card: avatar, "Open to work", headline, role and intro; away from the first stop it folds into a bar with Email and CV */

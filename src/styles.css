@@ -84,9 +84,6 @@ footer{border-top:1px solid var(--line)}
 .done{color:var(--tomato-ink)}
 .btn.ico .ico-t{display:none}
 @media(min-width:1000px) and (pointer:fine){.btn.ico{width:auto;padding:0 16px 0 12px;gap:8px}.btn.ico .ico-t{display:inline}}
-.tip{flex-basis:100%;display:flex;gap:8px;align-items:center;justify-content:space-between;background:var(--panel);border-radius:12px;padding:8px 8px 8px 12px;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.12)}
-.tip[hidden]{display:none}
-.tip button{border:0;background:none;color:var(--ink);font-size:22px;min-width:36px;min-height:36px;cursor:pointer}
 .more,.link{background:none;border:0;padding:0;color:var(--jade-ink);font:600 14px 'Be Vietnam Pro',system-ui,sans-serif;text-decoration:underline;cursor:pointer;min-height:32px}
 .more{display:none;margin-top:8px}
 .link{display:inline-block;margin-top:4px}
@@ -421,8 +418,11 @@ footer.band{padding-block:24px}
 .pd .pd-nav{display:flex;gap:8px;margin-left:auto}
 .pd .pd-nav .btn{min-height:38px;padding:6px 14px;font-size:14px}
 @media(prefers-reduced-motion:reduce){.pd.side[open]{animation:none}}
-.pd .pd-tabs{margin:12px 0 14px;gap:6px;flex-wrap:nowrap;overflow-x:auto}.pd .pd-tabs .tab{flex:none;min-height:32px;padding:4px 12px;font-size:13px;white-space:nowrap}
+.pd .pd-tabs{margin:12px 0 14px;gap:6px;flex-wrap:wrap}.pd .pd-tabs .tab{flex:none;min-height:32px;padding:4px 12px;font-size:13px;white-space:nowrap}
 .pd .pd-tabs .tab[aria-selected=true]{background:var(--c,var(--jade));border-color:var(--c,var(--jade));color:#fff}
 
 /* in-page links (for example #recruiters) glide too */
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+/* phones: the four contact buttons sit in a tidy 2 x 2 grid instead of one wrapping alone */
+@media(max-width:479px){.cta-row{display:grid;grid-template-columns:1fr 1fr}.cta-row .btn{justify-content:center;text-align:center;padding-inline:10px}}

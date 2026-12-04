@@ -118,7 +118,7 @@
     "anchor": [16, 9],
     "clearRadius": 5,
     "project": true,
-    "summary": "Sole engineer rebuilding the ad creative Designer as an embeddable widget, with a multi-agent AI workflow",
+    "summary": "Solo rebuild of the ad Designer with a multi-agent AI workflow",
     "body": "<p>Sole engineer rebuilding the <b>AdsIntel ad creative Designer</b> for the XPO platform as an embeddable widget (Preact, TypeScript, Vite), reusing the existing APIs. It replaces an older iframe version that was slow and had a dated UI, and it fixes cookies being blocked by a proxy on iOS. Now in internal testing.</p><ul><li>Owned planning end to end: roadmap, architecture docs, screen map and MVP scope. The AI workflow cut the 10-week plan to 8 weeks, including QA and the staging release.</li><li>Designed a <b>multi-agent AI workflow</b>: a Manager agent coordinates implementation, QA and docs agents, and lead agents review code before it reaches me.</li><li>Balanced cost and quality with model tiers per role and minimal, targeted context per agent.</li><li>Wrote agent guardrails and flow audits so legacy creatives and data keep working.</li><li>Worked with Design and management on layouts, scope and the merge with the KAI Ads editor.</li></ul>",
     "building": "tower",
     "roofSign": "Knorex",

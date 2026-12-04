@@ -35,12 +35,6 @@ if (import.meta.env.DEV) window.yenStore = store;
 
 // touch screens: a short hint on how to look around
 if (matchMedia('(pointer: coarse)').matches) one('.tix > p').textContent = 'Tickets · swipe to look around';
-// very small phones show the three map buttons as icons only: explain them once
-if (matchMedia('(max-width: 479px)').matches) {
-  const tip = byId('tip');
-  let seen = false; try { seen = localStorage.getItem('yen-tip') === '1'; } catch (_) {}
-  if (!seen) { tip.hidden = false; one<HTMLButtonElement>('button', tip).onclick = () => { tip.hidden = true; try { localStorage.setItem('yen-tip', '1'); } catch (_) {} }; }
-}
 
 // away from the first stop the intro card folds to one line, so the station card has room on short screens
 const stage = one('.stage');
