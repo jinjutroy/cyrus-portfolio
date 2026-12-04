@@ -2,19 +2,19 @@ import type * as THREE from 'three';
 import type { Ctx } from './ctx.js';
 
 /**
- * The junction after the last station: the line splits into three. Two faded branches run off over the sea
- * and fade out (other possible directions); the third, the line on to the airport, is the one this journey takes.
- * When the train reaches the last stop, the signal turns green and that line lights up in emerald.
+ * The junction on the bridge before the last station: one faded branch runs off over the sea and fades out
+ * (another possible direction); the main line on to "Your team" and the airport is the one this journey takes.
+ * When the train sets off for the last stop, the signal turns green and that line lights up in emerald.
  */
 export function buildJunction(ctx: Ctx) {
   const { T, sc, M, curve, SU, gapU: gap } = ctx;
-  const J = SU[SU.length - 1] + gap * 2.6, P = curve.getPointAt(J), tg = curve.getTangentAt(J);
+  const J = SU[SU.length - 1] - gap * 5.4, P = curve.getPointAt(J), tg = curve.getTangentAt(J);
   const yaw = Math.atan2(tg.x, tg.z);
   const g = new T.Group(); sc.add(g);
 
-  // the two branches not taken: they curve away, sink a little and fade into the sea haze
-  const SEG = 7;
-  for (const side of [-1, 1]) {
+  // the branch not taken: it curves away from the islands, sinks a little and fades into the sea haze
+  const SEG = 7, away = Math.cos(yaw - .5) < Math.cos(yaw + .5) ? -1 : 1; // the side that heads north, out to open sea
+  for (const side of [away]) {
     const pts: THREE.Vector3[] = [];
     for (let i = 0; i <= 12; i++) {
       const t = i / 12, a = yaw + side * (.06 + .62 * t * t), d = t * 34;
@@ -23,8 +23,8 @@ export function buildJunction(ctx: Ctx) {
     const c = new T.CatmullRomCurve3(pts);
     for (let s = 0; s < SEG; s++) {
       const u0 = s / SEG, u1 = (s + 1) / SEG, sub = c.getSpacedPoints(24).slice(Math.round(u0 * 24), Math.round(u1 * 24) + 1);
-      const sc2 = new T.CatmullRomCurve3(sub), op = .8 * (1 - s / SEG) ** 1.2;
-      const beam = new T.Mesh(new T.TubeGeometry(sc2, 8, .85, 8, false), M(0x6fa596, { transparent: true, opacity: op, depthWrite: false }));
+      const sc2 = new T.CatmullRomCurve3(sub), op = .95 * (1 - s / SEG) ** 1.1;
+      const beam = new T.Mesh(new T.TubeGeometry(sc2, 8, .85, 8, false), M(0x3f9a84, { transparent: true, opacity: op, depthWrite: false }));
       const rail = new T.Mesh(new T.TubeGeometry(sc2, 8, .22, 6, false), M(0xe8eef0, { transparent: true, opacity: op * .9, depthWrite: false })); rail.position.y = .75;
       g.add(beam, rail);
       if (s < 4) { const p = sc2.getPointAt(.5); const pil = new T.Mesh(new T.CylinderGeometry(.07, .1, p.y + .6, 6), M(0xd9dfe2, { transparent: true, opacity: op })); pil.position.set(p.x, (p.y - .6) / 2, p.z); g.add(pil); }
@@ -44,7 +44,7 @@ export function buildJunction(ctx: Ctx) {
 
   let k = 0, t = 0;
   const red = new T.Color(0xe2412f), green = new T.Color(0x2fe3a9);
-  /** chosen: the train has arrived at (or is leaving) the last stop */
+  /** chosen: the train is on its way to, or at, the last stop */
   const update = (dt: number, chosen: boolean) => {
     t += dt;
     k += ((chosen ? 1 : 0) - k) * Math.min(1, dt * (ctx.red ? 60 : 1.8));
