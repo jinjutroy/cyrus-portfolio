@@ -51,7 +51,11 @@ export const factsHTML = (p: Profile) => p.facts.filter(f => SHOWN.includes(f.la
 
 export const mailHTML = (p: Profile) => `<span>${fact(p, 'Email').value}</span><button class="link" id="copy" type="button">Copy email</button>`;
 
-export const skillsHTML = (p: Profile) => p.skillGroups.map(g => `<div><dt>${g.name}</dt><dd>${g.items.map(x => `<span class="chip">${x}</span>`).join('')}</dd></div>`).join('');
+export const skillsHTML = (p: Profile) => {
+  const core = p.coreSkills || [];
+  return (core.length ? `<div class="core"><dt>Core stack</dt><dd>${core.map(x => `<span class="chip key">${x}</span>`).join('')}</dd></div>` : '')
+    + p.skillGroups.map(g => `<div><dt>${g.name}</dt><dd>${g.items.map(x => `<span class="chip${core.includes(x) ? ' key' : ''}">${x}</span>`).join('')}</dd></div>`).join('');
+};
 
 const PINI = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>';
 /** a metro line down the middle: stops alternate left and right, each date sits across the line from its card */

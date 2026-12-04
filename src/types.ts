@@ -70,6 +70,8 @@ export interface Profile {
   facts: Fact[];
   experience: Job[];
   education: { school: string; field: string; dates: string };
+  /** the skills a recruiter screens for: shown first and larger */
+  coreSkills?: string[];
   skillGroups: { name: string; items: string[] }[];
   footer: string;
 }

@@ -101,6 +101,7 @@
     "field": "Information Technology",
     "dates": "2018 to 2021"
   },
+  "coreSkills": ["ReactJS", "NextJS", "TypeScript", "JavaScript", "Tailwind", "GSAP"],
   "skillGroups": [
     {
       "name": "Frontend",

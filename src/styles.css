@@ -284,3 +284,11 @@ footer.band{padding-block:24px}
  .xp .exp li .xc::after{content:"";position:absolute;top:19px;width:28px;height:2px;background:color-mix(in srgb,var(--jade) 45%,transparent)}
  .xp .exp li.l .xc::after{right:-29px}.xp .exp li.r .xc::after{left:-29px}
 }
+
+/* skills: the core stack first and larger; in the groups, core skills stay filled and the rest are lighter bonus chips */
+.skills .core{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--jade) 7%,var(--bg));border:1px solid color-mix(in srgb,var(--jade) 25%,transparent)}
+.skills .core dt{font-size:14px;color:var(--jade-ink);font-weight:700}
+.skills .core dd{gap:8px}
+.skills .core .chip.key{font-size:15px;font-weight:700;padding:6px 14px}
+.skills .chip{background:transparent;border-color:var(--line);color:var(--mute)}
+.skills .chip.key{background:var(--jade);border-color:var(--jade);color:#fff;font-weight:600}
