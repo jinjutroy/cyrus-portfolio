@@ -19,7 +19,7 @@ export function seo(): Plugin {
   return {
     name: 'yen-seo',
     buildStart() { read(); },
-    configureServer(server: ViteDevServer) { read(); server.watcher.on('change', (f: string) => { if (f.includes('/data/')) read(); }); },
+    configureServer(server: ViteDevServer) { read(); server.watcher.on('change', (f: string) => { if (f.replace(/\\/g, '/').includes('/data/')) read(); }); },
     transformIndexHtml(html: string) {
       const { profile, stations } = data ?? read();
       const name = profile.facts.find(f => f.label === 'Name')?.value, title = `${name} · Frontend Engineer Portfolio`;
