@@ -65,13 +65,13 @@ export function createAppStore(stations: Station[]): AppStore {
     goTo(i) {
       if (i < 0 || i >= N) return;
       const s = get();
-      // back to the first stop starts a new journey: the tickets are cleared
-      const fresh = i === 0 && s.station > 0;
-      const visited = fresh ? new Set([0]) : new Set(s.visited).add(i);
+      // the train only runs forward: going back starts a new journey from the first stop, so the tickets are cleared
+      const fresh = i < s.station;
+      const visited = fresh ? new Set([0, i]) : new Set(s.visited).add(i);
       const tab = s.station !== i ? 0 : s.tab;
       const baseTabs = fresh ? new Set<string>() : s.visitedTabs;
       const visitedTabs = tabCount(i) ? new Set(baseTabs).add(`${i}:${tab}`) : baseTabs;
-      set({ station: i, tab, visited, visitedTabs, rideId: s.rideId + 1, rideFrom: s.station });
+      set({ station: i, tab, visited, visitedTabs, rideId: s.rideId + 1, rideFrom: fresh ? 0 : s.station });
     },
     next() { const s = get(); s.goTo(s.station < N - 1 ? s.station + 1 : 0); },
     prev() { const s = get(); s.goTo(s.station - 1); },

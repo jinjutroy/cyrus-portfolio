@@ -14,7 +14,7 @@ export function buildTrain(ctx: Ctx) {
   const cars: THREE.Group[] = [];
   for (let k = 0; k < 4; k++) {
     const car = new T.Group();
-    // a cab at both ends, like a real metro: going back to the first stop the train runs with the rear cab in front
+    // a cab at both ends, like a real metro
     const cab = k === 0 || k === 3, dirZ = k === 3 ? -1 : 1;
     const body = new T.Mesh(new T.BoxGeometry(1.8, 1.7, 3.4), M(cab ? 0xe2412f : 0xf4f4f0, { roughness: .5 })); body.position.y = 1.2; body.castShadow = true; car.add(body);
     const stripe = new T.Mesh(new T.BoxGeometry(1.84, .3, 3.42), M(cab ? 0xffc23d : 0xe2412f)); stripe.position.y = .7; car.add(stripe);
@@ -56,14 +56,21 @@ export function buildTrain(ctx: Ctx) {
       c.visible = raw > .006 && raw < .994; c.position.set(p.x, p.y + .45, p.z); c.lookAt(ah.x, ah.y + .45, ah.z);
     });
   };
-  /** Ride to curve position u. Going backwards the train reverses along the track (no jump), so the camera can follow. */
+  /**
+   * Ride to curve position u, stopping briefly at the stations on the way. The train only runs forward:
+   * to reach an earlier stop it starts a new trip from the depot tunnel before the first station,
+   * after a short hold while the camera glides back to the start.
+   */
   const rideTo = (u: number, stops: number[] = []) => {
-    m.target = u; m.s0 = m.pos; m.wait = 0;
-    const dir = Math.sign(u - m.pos), on = stops.filter(x => (x - m.pos) * dir > 1e-4 && (u - x) * dir > 1e-4).sort((a, b) => (a - b) * dir);
-    m.legs = [...on.slice(1), u]; if (!on.length) m.legs = [];
+    let hold = 0;
+    if (u < m.pos - 1e-4) { m.pos = Math.max(-.02, ctx.SU[0] - .03); m.tm = null; hold = ctx.red ? 0 : .9; }
+    m.target = u; m.s0 = m.pos; m.wait = hold;
+    const on = stops.filter(x => x - m.pos > 1e-4 && u - x > 1e-4).sort((x, y) => x - y);
+    if (hold) { m.legs = [...on, u]; return; }
+    m.legs = on.length ? [...on.slice(1), u] : [];
     startMove(on.length ? on[0] : u, on.length > 0);
   };
   /** Leave the last station into the end tunnel. */
   const exit = () => { m.target = 1 + 2.5 * gap; m.s0 = m.pos; m.legs = []; startMove(m.target); };
-  return { cars, m, step: tick, place, rideTo, exit, get moving() { return !!m.tm || m.legs.length > 0; }, /** the cab in front for the last ride's direction */ get head() { return m.dir < 0 ? cars[3] : cars[0]; } };
+  return { cars, m, step: tick, place, rideTo, exit, get moving() { return !!m.tm || m.legs.length > 0; }, get head() { return cars[0]; } };
 }

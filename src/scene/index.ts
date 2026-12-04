@@ -127,8 +127,6 @@ export function createScene(canvas: HTMLCanvasElement, store: AppStore, stations
     // a ticket is validated as soon as the train passes its station, even without stopping there
     if (riding) for (let i = 0; i < N; i++) {
       if (m.dir > 0 && i !== s.station && !s.visited.has(i) && ctx.SU[i] > m.s0 && ctx.SU[i] <= m.pos + 1e-6) { store.setState({ visited: new Set(store.getState().visited).add(i) }); break; }
-      // riding back, the stops the train leaves behind lose their stamp, so the tickets match the line
-      if (m.dir < 0 && i > s.station && s.visited.has(i) && ctx.SU[i] > m.pos + 1e-4) { const v = new Set(store.getState().visited); v.delete(i); store.setState({ visited: v }); break; }
     }
     if (riding) { const rp = Math.round(Math.max(0, Math.min(1, (m.pos - m.s0) / ((m.target - m.s0) || 1))) * 100) / 100; if (rp !== s.rideP) store.setState({ rideP: rp }); }
     stationsView.update(now, cur, s.cabView);

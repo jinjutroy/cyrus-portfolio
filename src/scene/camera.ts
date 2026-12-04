@@ -4,7 +4,7 @@ import type { AppStore } from '../state/store.js';
 
 /** Camera state. npitch: tilt used on narrow (phone) screens; zoom: pinch factor; endK: 0..1 blend into the airport framing. */
 export interface CameraView {
-  yaw: number; pitch: number; npitch: number; zoom: number; dist: number; idle: number; fpYaw: number; /** 0 = front cab, 1 = rear cab (train running back) */ rev: number;
+  yaw: number; pitch: number; npitch: number; zoom: number; dist: number; idle: number; fpYaw: number;
   drag: { x: number; y: number; yaw: number; pitch: number; fy: number } | null;
   pan: THREE.Vector2;
   panDrag: { x: number; y: number } | null;
@@ -19,7 +19,7 @@ export function createCamera(ctx: Ctx, store: AppStore, stationsCount: number) {
   const { T, cam, canvas: cv, camT, red, train, curve, SU, AP, gapU: gap } = ctx;
   const N = stationsCount;
   // npitch: tilt used on narrow (phone) screens; zoom: two-finger pinch factor
-  const v: CameraView = { yaw: 0.6, pitch: 0.62, npitch: .95, zoom: 1, dist: 46, idle: 0, fpYaw: 0, rev: 0, drag: null, pan: new T.Vector2(), panDrag: null };
+  const v: CameraView = { yaw: 0.6, pitch: 0.62, npitch: .95, zoom: 1, dist: 46, idle: 0, fpYaw: 0, drag: null, pan: new T.Vector2(), panDrag: null };
   const lp = new T.Vector3();
   const ray = new T.Raycaster(), mv = new T.Vector2(); let downAt: [number, number] | null = null;
   const pts = new Map<number, { x: number; y: number }>(); // active pointers, for two-finger tilt and pinch zoom
@@ -90,21 +90,10 @@ export function createCamera(ctx: Ctx, store: AppStore, stationsCount: number) {
     cam.position.set(fx + Math.sin(yaw) * Math.cos(pp) * dd, camT.y + Math.sin(pp) * dd, fz + Math.cos(yaw) * Math.cos(pp) * dd);
     cam.lookAt(fx, camT.y - 2, fz);
     for (const k of [0, 3]) { const hl = train.cars[k].userData.hl; if (hl) hl.visible = !fp; }
-    // cab view sits in the cab at the front of the ride: going back, the driver moves to the rear cab, like a real metro
-    const rt = train.m.dir < 0 ? 1 : 0;
-    v.rev = red ? rt : v.rev + Math.sign(rt - v.rev) * Math.min(Math.abs(rt - v.rev), rdt / .5);
     if (fp) {
       if (!drag) v.fpYaw *= Math.exp(-rdt * .8);
-      const pose = (front: boolean) => {
-        const u = Math.min(.994, Math.max(.006, front ? pos + gap : pos - 2 * gap)), p = curve.getPointAt(u), a = curve.getPointAt(Math.min(.999, u + .01)), b = curve.getPointAt(Math.max(.001, u - .01));
-        const sg = front ? 1 : -1, dx = (a.x - b.x) * sg, dz = (a.z - b.z) * sg, dl = Math.hypot(dx, dz) || 1;
-        return { x: p.x + dx / dl * 1.7, y: p.y + 1.9, z: p.z + dz / dl * 1.7, dx: dx / dl, dz: dz / dl, ly: (front ? a.y : b.y) + 1.2 };
-      };
-      const f = pose(true), r = pose(false), k = v.rev * v.rev * (3 - 2 * v.rev);
-      // the switch is a short arc over the roof, turning to face the new direction
-      const hy = Math.atan2(f.dx, f.dz) + v.fpYaw, ry = Math.atan2(r.dx, r.dz) + v.fpYaw, dy = Math.atan2(Math.sin(ry - hy), Math.cos(ry - hy)), h = hy + dy * k;
-      const x = f.x + (r.x - f.x) * k, y = f.y + (r.y - f.y) * k + Math.sin(k * Math.PI) * 2.2, z = f.z + (r.z - f.z) * k;
-      cam.position.set(x, y, z); cam.lookAt(x + Math.sin(h) * 3, f.ly + (r.ly - f.ly) * k, z + Math.cos(h) * 3);
+      const u = Math.min(.994, Math.max(.003, pos + gap)), p = curve.getPointAt(u), a = curve.getPointAt(Math.min(.999, u + .01)), dx = a.x - p.x, dz = a.z - p.z, c = Math.cos(v.fpYaw), sn = Math.sin(v.fpYaw);
+      const dl = Math.hypot(dx, dz) || 1; cam.position.set(p.x + dx / dl * 1.7, p.y + 1.9, p.z + dz / dl * 1.7); cam.lookAt(p.x + (dx * c + dz * sn) * 3, a.y + 1.2, p.z + (-dx * sn + dz * c) * 3);
     }
   };
   return { v, bind, update };
