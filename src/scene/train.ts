@@ -14,14 +14,21 @@ export function buildTrain(ctx: Ctx) {
   const cars: THREE.Group[] = [];
   for (let k = 0; k < 4; k++) {
     const car = new T.Group();
-    // a cab at both ends, like a real metro
-    const cab = k === 0 || k === 3, dirZ = k === 3 ? -1 : 1;
+    // the lead car has the driver's cab; the train only runs forward, so the last car ends in a flat back with tail lights
+    const cab = k === 0, tail = k === 3;
     const body = new T.Mesh(new T.BoxGeometry(1.8, 1.7, 3.4), M(cab ? 0xe2412f : 0xf4f4f0, { roughness: .5 })); body.position.y = 1.2; body.castShadow = true; car.add(body);
     const stripe = new T.Mesh(new T.BoxGeometry(1.84, .3, 3.42), M(cab ? 0xffc23d : 0xe2412f)); stripe.position.y = .7; car.add(stripe);
     const win = new T.Mesh(new T.BoxGeometry(1.86, .6, 2.6), M(0x24333a, { roughness: .2, metalness: .4 })); win.position.y = 1.5; car.add(win);
     if (cab) {
-      const nose = new T.Mesh(new T.BoxGeometry(1.7, 1, 0.8), M(0xe2412f)); nose.position.set(0, 1, 1.9 * dirZ); car.add(nose);
-      const lamp = new T.Mesh(new T.SphereGeometry(.18, 8, 8), new T.MeshBasicMaterial({ color: 0xfff2b0 })); lamp.position.set(0, 1.2, 2.32 * dirZ); car.add(lamp); car.userData.hl = lamp;
+      const nose = new T.Mesh(new T.BoxGeometry(1.7, 1, 0.8), M(0xe2412f)); nose.position.set(0, 1, 1.9); car.add(nose);
+      const lamp = new T.Mesh(new T.SphereGeometry(.18, 8, 8), new T.MeshBasicMaterial({ color: 0xfff2b0 })); lamp.position.set(0, 1.2, 2.32); car.add(lamp); car.userData.hl = lamp;
+    }
+    if (tail) {
+      // flat end wall with a small door window and a gangway frame, plus two red tail lights
+      const back = new T.Mesh(new T.BoxGeometry(1.82, 1.72, .08), M(0xd9dfe2, { roughness: .6 })); back.position.set(0, 1.2, -1.74); car.add(back);
+      const door = new T.Mesh(new T.BoxGeometry(.6, .5, .04), M(0x24333a, { roughness: .2, metalness: .4 })); door.position.set(0, 1.55, -1.79); car.add(door);
+      const tlM = new T.MeshBasicMaterial({ color: 0xff3b2f });
+      [-.62, .62].forEach(x => { const t = new T.Mesh(new T.BoxGeometry(.22, .14, .05), tlM); t.position.set(x, .62, -1.8); car.add(t); });
     }
     sc.add(car); cars.push(car);
   }
