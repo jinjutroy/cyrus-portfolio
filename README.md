@@ -34,14 +34,15 @@ years and Gameloft, to Knorex, and on to the airport, where the next stop is you
 - **Findable:** recruiter content is pre-rendered into the HTML, with schema.org data, Open Graph and an `llms.txt`
   profile for AI assistants.
 
-**Built with:** Vite, three.js, plain JavaScript, zustand (vanilla store), Be Vietnam Pro.
+**Built with:** Vite, three.js, TypeScript (strict), zustand (vanilla store), Be Vietnam Pro.
 
 ## Run
 
 ```bash
 npm install
 npm run dev      # http://localhost:5173
-npm run build    # static site in dist/, deploy anywhere (Vercel, Cloudflare Pages, GitHub Pages)
+npm run typecheck  # tsc, no emit
+npm run build    # type check, then static site in dist/ (deploy anywhere: Vercel, Cloudflare Pages, GitHub Pages)
 ```
 
 ## Where things live
@@ -50,9 +51,11 @@ npm run build    # static site in dist/, deploy anywhere (Vercel, Cloudflare Pag
 |---|---|
 | Station text, tabs, colours, position on the track | `src/data/stations.json` |
 | Intro, recruiter facts, email, skills, footer | `src/data/profile.json` |
-| Shared state and actions | `src/state/store.js` |
-| Station card, tickets, header buttons, recruiter view | `src/ui/*.js` |
-| 3D scene, one file per part (track, city, village, train, sky, camera…) | `src/scene/*.js` |
+| Content types (stations, profile) | `src/types.ts` |
+| Shared state and actions | `src/state/store.ts` |
+| Station card, tickets, header buttons, recruiter view | `src/ui/*.ts` |
+| 3D scene, one file per part (track, city, village, train, sky, camera…) | `src/scene/*.ts` |
+| Shared scene context and its type | `src/scene/ctx.ts` |
 | Styles | `src/styles.css` |
 
 ## State
@@ -82,16 +85,16 @@ Per-frame values (train position on the track, camera angles) stay inside the sc
 
 ## Notes
 
-- Build order in `src/scene/index.js` matters: houses and trees are placed with a seeded random,
+- Build order in `src/scene/index.ts` matters: houses and trees are placed with a seeded random,
   so changing the order moves them.
 - three.js is pinned to 0.128.0 to keep the colours identical to the original artifact.
   Upgrading changes colour management and is a separate step.
 
 ## SEO and AI search
 
-`src/seo/plugin.js` writes the recruiter content, Open Graph tags and schema.org JSON-LD straight into
+`src/seo/plugin.ts` writes the recruiter content, Open Graph tags and schema.org JSON-LD straight into
 `index.html` at build time, and emits `robots.txt`, `sitemap.xml` and `llms.txt` (a plain-text profile for AI assistants).
-The HTML for those parts comes from `src/seo/render.js`, shared with the page at runtime.
+The HTML for those parts comes from `src/seo/render.ts`, shared with the page at runtime.
 
 - Live on GitHub Pages: every push to `main` builds and deploys `https://jinjutroy.github.io/cyrus-portfolio/` (`.github/workflows/pages.yml`).
 - Public address for a local build: `https://cyrus.chieuministudio.com/` by default, change with `SITE_URL=https://… npm run build`.
