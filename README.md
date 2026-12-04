@@ -9,7 +9,7 @@ years and Gameloft, to Knorex, and on to the airport, where the next stop is you
 **[▶ Open the live portfolio](https://jinjutroy.github.io/cyrus-portfolio/)** ·
 [Email](mailto:buingocyen055@gmail.com) ·
 [LinkedIn](https://www.linkedin.com/in/buingocyen055/) ·
-[CV (PDF)](https://drive.google.com/file/d/1CcoU5RMzpS9oyMC0hWiPdypROHNNLCW1/view?usp=sharing)
+[CV (PDF)](https://drive.google.com/file/d/1lTvItTBAXuPSPZC_JrzHAfz1OJ7trDkm/view?usp=sharing)
 
 ![The Yen Line 3D: the hometown station](docs/hero.jpg)
 
