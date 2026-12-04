@@ -22,7 +22,8 @@ export function mountReveal(hero: HTMLElement) {
   }), { rootMargin: '0px 0px -12% 0px' });
   groups.forEach(g => {
     const items = g.matches('.note') ? [g as HTMLElement] : [...g.querySelectorAll<HTMLElement>(':scope > *, .facts > *, .proj > article, .exp > li')].filter(el => !el.matches('.facts, .proj, .exp, .sr'));
-    items.forEach((el, i) => { el.classList.add('rv'); el.style.setProperty('--d', `${Math.min(i, 12) * .05}s`); });
+    // only what is still below the screen at load slides in; anything already in view (for example after a jump to #recruiters) shows at once
+    items.filter(el => el.getBoundingClientRect().top > innerHeight).forEach((el, i) => { el.classList.add('rv'); el.style.setProperty('--d', `${Math.min(i, 12) * .05}s`); });
     g.classList.add('rv-group'); io.observe(g);
   });
   // leading numbers in the facts, such as "5 years", count up

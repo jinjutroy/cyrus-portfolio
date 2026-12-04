@@ -29,14 +29,27 @@ mountReveal(hero);
 if (import.meta.env.DEV) window.yen = store.getState();
 if (import.meta.env.DEV) window.yenStore = store;
 
-// touch screens: tell people how to look around
-if (matchMedia('(pointer: coarse)').matches) {
-  one('.tix > p').textContent = 'Tickets · swipe sideways to turn, two fingers to tilt and zoom';
-  // first visit on a phone: explain the three icon buttons once
+// touch screens: a short hint on how to look around
+if (matchMedia('(pointer: coarse)').matches) one('.tix > p').textContent = 'Tickets · swipe to look around';
+// very small phones show the three map buttons as icons only: explain them once
+if (matchMedia('(max-width: 479px)').matches) {
   const tip = byId('tip');
   let seen = false; try { seen = localStorage.getItem('yen-tip') === '1'; } catch (_) {}
   if (!seen) { tip.hidden = false; one<HTMLButtonElement>('button', tip).onclick = () => { tip.hidden = true; try { localStorage.setItem('yen-tip', '1'); } catch (_) {} }; }
 }
+
+// away from the first stop the intro card folds to one line, so the station card has room on short screens
+const stage = one('.stage');
+const stacked = matchMedia('(max-width: 700px), (orientation: portrait) and (max-width: 1024px)');
+store.subscribe((s, p) => {
+  hero.classList.toggle('compact', s.station > 0);
+  // stacked layout (phones, portrait tablets): after Next/Previous, bring the map back so the ride is seen
+  if (s.rideId !== p.rideId && stacked.matches) {
+    const r = stage.getBoundingClientRect(), seen = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0);
+    if (seen < r.height / 2) stage.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+});
+hero.classList.toggle('compact', store.getState().station > 0);
 
 const hint = byId('hint');
 const showHint = (t: string) => { hint.style.display = 'block'; hint.textContent = t; };

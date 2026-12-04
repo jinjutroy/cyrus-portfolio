@@ -15,7 +15,7 @@
     },
     {
       "label": "Experience",
-      "value": "5 years: game marketing, CRM, ad tech, blockchain"
+      "value": "5 years: game marketing sites, web apps and dashboards, ad tech"
     },
     {
       "label": "Now",
@@ -31,7 +31,7 @@
     },
     {
       "label": "Languages",
-      "value": "Vietnamese (native), English (intermediate)"
+      "value": "Vietnamese (native), English (reading and writing)"
     },
     {
       "label": "Email",
@@ -101,7 +101,14 @@
     "field": "Information Technology",
     "dates": "2018 to 2021"
   },
-  "coreSkills": ["ReactJS", "NextJS", "TypeScript", "JavaScript", "Tailwind", "GSAP"],
+  "coreSkills": [
+    "ReactJS",
+    "NextJS",
+    "TypeScript",
+    "JavaScript",
+    "Tailwind",
+    "GSAP"
+  ],
   "skillGroups": [
     {
       "name": "Frontend",
@@ -159,10 +166,7 @@
       "items": [
         "Vite",
         "Git",
-        "CI/CD",
-        "AWS",
-        "K8s",
-        "Helm"
+        "CI/CD"
       ]
     },
     {
@@ -181,6 +185,14 @@
         "Figma",
         "Agile/Scrum",
         "Jira"
+      ]
+    },
+    {
+      "name": "Familiar",
+      "items": [
+        "AWS",
+        "K8s",
+        "Helm"
       ]
     }
   ],

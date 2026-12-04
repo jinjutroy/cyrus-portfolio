@@ -20,7 +20,10 @@ export function mountPanel(el: HTMLElement, store: AppStore, stations: Station[]
       : (s.subtitle ? `<p class="note" style="margin:4px 0 0">${s.subtitle}</p>` : '');
     el.style.setProperty('--st', s.color);
     el.classList.toggle('open', open);
-    el.innerHTML = `<p class="kick">${PIN}You are here · Station ${cur + 1} of ${N} · ${s.name}</p><h3>${s.title}</h3>${tabs}<div class="bd" id="tabpanel"${s.tabs ? ` role="tabpanel" aria-labelledby="tab-${tab}"` : ''}>${content}</div><button class="more" type="button" aria-expanded="${open}">${open ? 'See less' : 'See more'}</button><div class="nav"><button class="btn" data-act="prev" type="button" ${cur ? '' : 'disabled'}>Previous stop</button><button class="btn pri" data-act="next" type="button">${cur < N - 1 ? 'Next stop' : 'Ride again'}</button></div>`;
+    // "See more" only where the short-screen view actually hides something: a third block, or a list past two items
+    const tmp = document.createElement('div'); tmp.innerHTML = content;
+    el.classList.toggle('has-more', tmp.children.length > 2 || [...tmp.querySelectorAll('ul,ol')].some(l => l.children.length > 2));
+    el.innerHTML = `<p class="kick">${PIN}You are here · Station ${cur + 1} of ${N} · ${s.name}</p><h2 class="st">${s.title}</h2>${tabs}<div class="bd" id="tabpanel"${s.tabs ? ` role="tabpanel" aria-labelledby="tab-${tab}"` : ''}>${content}</div><button class="more" type="button" aria-expanded="${open}">${open ? 'See less' : 'See more'}</button><div class="nav"><button class="btn" data-act="prev" type="button" ${cur ? '' : 'disabled'}>Previous stop</button><button class="btn pri" data-act="next" type="button">${cur < N - 1 ? 'Next stop' : 'Ride again'}</button></div>`;
   };
   el.addEventListener('click', e => {
     const tg = targetOf(e); if (!tg) return;

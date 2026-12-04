@@ -66,8 +66,8 @@
       {
         "name": "Asphalt Legends",
         "project": true,
-        "summary": "Porsche of Legends event series: 5 weekly polls, 30K to 60K votes each",
-        "body": "<p><a href=\"https://asphaltlegends.com/\" target=\"_blank\" rel=\"noopener\">asphaltlegends.com</a> · team of 20</p><p>Delivered the <a href=\"https://asphaltlegends.com/event/porscheoflegends\" target=\"_blank\" rel=\"noopener\">Porsche of Legends</a> event series: <b>5 weekly polls with 30K to 60K votes each</b>, across release phases about 20 days apart.</p><ul><li>Built a dynamic, responsive marketing site with smooth animations and high performance.</li><li>Responsive animations and optimized assets for WebGL car showcases.</li><li>Worked with designers and QA for a seamless multi-device experience.</li></ul>",
+        "summary": "Led the Porsche of Legends event pages: 5 weekly polls, 30K to 60K votes each",
+        "body": "<p><a href=\"https://asphaltlegends.com/\" target=\"_blank\" rel=\"noopener\">asphaltlegends.com</a> · team of 20</p><p>Led the <a href=\"https://asphaltlegends.com/event/porscheoflegends\" target=\"_blank\" rel=\"noopener\">Porsche of Legends</a> event pages, with support from the team: UI, animation and the polls, with votes stored in Strapi CMS. The series ran <b>5 weekly polls with 30K to 60K votes each</b> across release phases about 20 days apart.</p><ul><li>Built a dynamic, responsive marketing site with smooth animations and high performance.</li><li>Responsive animations and optimized assets for WebGL car showcases.</li><li>Worked with designers and QA for a seamless multi-device experience.</li></ul>",
         "url": "https://asphaltlegends.com/",
         "tech": [
           "NextJS",
@@ -84,7 +84,7 @@
         "name": "Dreamlight Valley",
         "project": true,
         "summary": "Interactive marketing site with GSAP parallax, tuned for performance",
-        "body": "<p><a href=\"https://disneydreamlightvalley.com/\" target=\"_blank\" rel=\"noopener\">disneydreamlightvalley.com</a> · team of 20</p><ul><li>Developed an interactive marketing site with smooth animations and optimized responsiveness.</li><li>GSAP parallax animations optimized for high performance.</li><li>Performance tuning and animation consistency across pages.</li></ul>",
+        "body": "<p><a href=\"https://disneydreamlightvalley.com/\" target=\"_blank\" rel=\"noopener\">disneydreamlightvalley.com</a> · team of 20</p><ul><li>Built most of the <a href=\"https://disneydreamlightvalley.com/editions\" target=\"_blank\" rel=\"noopener\">Editions</a> page.</li><li>Developed an interactive marketing site with smooth animations and optimized responsiveness.</li><li>GSAP parallax animations optimized for high performance.</li><li>Performance tuning and animation consistency across pages.</li></ul>",
         "url": "https://disneydreamlightvalley.com/",
         "tech": [
           "NextJS",
@@ -100,7 +100,7 @@
         "name": "Speedstorm",
         "project": true,
         "summary": "Animated, responsive seasons pages for in-game updates",
-        "body": "<p><a href=\"https://disneyspeedstorm.com\" target=\"_blank\" rel=\"noopener\">disneyspeedstorm.com</a> · Seasons page · team of 20</p><ul><li>Created animated, responsive seasonal pages showcasing in-game updates and content.</li><li>Worked with backend and design teams on pixel-perfect experiences.</li></ul><p>Across Gameloft sites I also implemented <b>accessibility, user consent and Google Analytics</b>, and supported deployment workflows.</p>",
+        "body": "<p><a href=\"https://disneyspeedstorm.com\" target=\"_blank\" rel=\"noopener\">disneyspeedstorm.com</a> · Seasons page · team of 20</p><ul><li>Created animated, responsive seasonal pages showcasing in-game updates and content.</li><li>Worked with backend and design teams on pixel-perfect experiences.</li></ul><p>Across all Gameloft sites I also built the components for <b>accessibility, user consent and Google Analytics</b>, fixed and updated their bugs, and supported deployment workflows.</p>",
         "url": "https://disneyspeedstorm.com",
         "tech": [
           "NextJS",
@@ -128,7 +128,7 @@
     "clearRadius": 5,
     "project": true,
     "summary": "Sole engineer rebuilding the ad creative Designer as an embeddable widget, with a multi-agent AI workflow",
-    "body": "<p>Sole engineer rebuilding the <b>AdsIntel ad creative Designer</b> for the XPO platform as an embeddable widget (Preact, TypeScript, Vite), reusing the existing APIs.</p><ul><li>Owned planning end to end: 6-week roadmap, architecture docs, screen map and MVP scope.</li><li>Designed a <b>multi-agent AI workflow</b>: a Manager agent coordinates implementation, QA and docs agents, and lead agents review code before it reaches me.</li><li>Balanced cost and quality with model tiers per role and minimal, targeted context per agent.</li><li>Wrote agent guardrails and flow audits so legacy creatives and data keep working.</li><li>Worked with Design and management on layouts, scope and the merge with the KAI Ads editor.</li></ul>",
+    "body": "<p>Sole engineer rebuilding the <b>AdsIntel ad creative Designer</b> for the XPO platform as an embeddable widget (Preact, TypeScript, Vite), reusing the existing APIs. It replaces an older iframe version that was slow and had a dated UI, and it fixes cookies being blocked by a proxy on iOS. Now in internal testing.</p><ul><li>Owned planning end to end: roadmap, architecture docs, screen map and MVP scope. The AI workflow cut the 10-week plan to 8 weeks, including QA and the staging release.</li><li>Designed a <b>multi-agent AI workflow</b>: a Manager agent coordinates implementation, QA and docs agents, and lead agents review code before it reaches me.</li><li>Balanced cost and quality with model tiers per role and minimal, targeted context per agent.</li><li>Wrote agent guardrails and flow audits so legacy creatives and data keep working.</li><li>Worked with Design and management on layouts, scope and the merge with the KAI Ads editor.</li></ul>",
     "building": "tower",
     "roofSign": "Knorex",
     "projectTitle": "AdsIntel Creative Designer",
@@ -150,6 +150,6 @@
       -15
     ],
     "clearRadius": 5,
-    "body": "<p>This is where I work today: 5 years of frontend across game marketing, CRM, ad tech and blockchain products. The line does not end here. The track runs on to the airport, where your team and I take off together. If your team builds fast, polished web products with ReactJS, NextJS and TypeScript, let's talk.</p><p class=\"cta\"><a class=\"btn pri\" href=\"mailto:buingocyen055@gmail.com\">Email me</a><a class=\"btn\" href=\"https://www.linkedin.com/in/buingocyen055/\" target=\"_blank\" rel=\"noopener\">LinkedIn</a><a class=\"btn\" href=\"https://drive.google.com/file/d/1CcoU5RMzpS9oyMC0hWiPdypROHNNLCW1/view?usp=sharing\" target=\"_blank\" rel=\"noopener\">View CV</a></p>"
+    "body": "<p>This is where I work today: 5 years of frontend across game marketing sites, web apps and dashboards, and ad tech. The line does not end here. The track runs on to the airport, where your team and I take off together. If your team builds fast, polished web products with ReactJS, NextJS and TypeScript, let's talk.</p><p class=\"cta\"><a class=\"btn pri\" href=\"mailto:buingocyen055@gmail.com\">Email me</a><a class=\"btn\" href=\"https://www.linkedin.com/in/buingocyen055/\" target=\"_blank\" rel=\"noopener\">LinkedIn</a><a class=\"btn\" href=\"https://drive.google.com/file/d/1CcoU5RMzpS9oyMC0hWiPdypROHNNLCW1/view?usp=sharing\" target=\"_blank\" rel=\"noopener\">View CV</a></p>"
   }
 ]

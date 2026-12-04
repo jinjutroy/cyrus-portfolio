@@ -36,7 +36,7 @@ export function mountRecruiter(profile: Profile, stations: Station[], store: App
     body.querySelector('h3')?.setAttribute('id', 'pd-t');
     dlg.style.setProperty('--c', card.parentElement!.style.getPropertyValue('--c'));
     const url = cur.dataset.url;
-    act.innerHTML = (url ? `<a class="btn pri" href="${url}" target="_blank" rel="noopener">Visit site</a>` : '') + '<button class="btn" type="button" data-ride>See it on the map</button>';
+    act.innerHTML = (url ? `<a class="btn pri" href="${url}" target="_blank" rel="noopener">Visit site ↗</a>` : '') + '<button class="btn" type="button" data-ride>See it on the map</button>';
     dlg.showModal();
   });
   act.addEventListener('click', e => {
@@ -45,6 +45,10 @@ export function mountRecruiter(profile: Profile, stations: Station[], store: App
   });
   dlg.querySelector('.pd-x')!.addEventListener('click', () => dlg.close());
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+  // phones: the core stack shows first, the other groups open on demand
+  const skAll = byId('skall'), sk = byId('skills');
+  skAll.onclick = () => { const open = sk.classList.toggle('open'); skAll.setAttribute('aria-expanded', String(open)); skAll.textContent = open ? 'Show fewer skills' : 'Show all skills'; };
 
   const email = profile.facts.find(f => f.email)?.value || '';
   byId('copy').onclick = async () => {

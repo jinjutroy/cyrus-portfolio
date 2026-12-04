@@ -11,13 +11,14 @@
 <!--seo:head-->
 </head>
 <body>
+<main>
 <section class="hero" aria-label="3D career map">
- <div class="stage"><canvas id="c" aria-label="3D journey from a countryside village into the city, with five stations. Use the station card buttons or arrow keys to ride."></canvas>
+ <div class="stage"><canvas id="c" aria-label="3D journey from a countryside village into the city, with five stations. Use the station card buttons or arrow keys to ride. Drag to turn, Ctrl + scroll to zoom, middle button to move." title="Drag to turn · Ctrl + scroll to zoom · middle button to move"></canvas>
  <div class="hint" id="hint">Loading the island…</div></div>
  <div class="ov head">
   <div class="title" id="intro"><!--seo:intro--></div>
   <div class="btns">
-   <a class="btn pri" href="#recruiters">Recruiter quick view</a>
+   <a class="btn pri" href="#recruiters"><span class="full">Recruiter quick view</span><span class="short">Quick view</span></a>
    <button class="btn ico" id="sky" type="button" title="Sky"></button>
    <button class="btn ico" id="fp" type="button" aria-pressed="false"></button>
    <button class="btn ico" id="tour" type="button" aria-pressed="false"></button>
@@ -29,7 +30,7 @@
   <div class="card" id="panel"></div>
   <p class="sr" id="live" aria-live="polite"></p>
   <div class="tix">
-   <p>Tickets · drag to turn · Ctrl + scroll to zoom · middle button to move</p>
+   <p>Tickets · drag to look around</p>
    <div class="tickets" id="tickets"></div>
    <div class="done" id="done">Ride complete! Let's talk.</div>
   </div>
@@ -58,9 +59,11 @@
   <div class="proj" id="proj"><!--seo:proj--></div>
   <h3 data-ic="skills">Skills</h3>
   <dl class="skills" id="skills"><!--seo:skills--></dl>
+  <button class="btn sk-all" id="skall" type="button" aria-expanded="false" aria-controls="skills">Show all skills</button>
   <p class="note back"><a href="#">Back to the ride ↑</a></p>
  </div>
 </section>
+</main>
 <dialog class="pd" id="pd" aria-labelledby="pd-t">
  <div class="pd-in"><button class="pd-x" type="button" aria-label="Close details">×</button><div id="pd-body"></div>
  <div class="cta-row" id="pd-act"></div></div>
