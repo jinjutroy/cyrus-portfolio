@@ -89,7 +89,7 @@ export function createCamera(ctx: Ctx, store: AppStore, stationsCount: number) {
     const ok = narrow ? 0 : 1 - v.endK, ox = ok * (-Math.cos(yaw) * 6 + Math.sin(yaw) * 1.5), oz = ok * (Math.sin(yaw) * 6 + Math.cos(yaw) * 1.5), fx = camT.x + ox + (fp ? 0 : v.pan.x), fz = camT.z + oz + (fp ? 0 : v.pan.y);
     cam.position.set(fx + Math.sin(yaw) * Math.cos(pp) * dd, camT.y + Math.sin(pp) * dd, fz + Math.cos(yaw) * Math.cos(pp) * dd);
     cam.lookAt(fx, camT.y - 2, fz);
-    for (const k of [0, 3]) { const hl = train.cars[k].userData.hl; if (hl) hl.visible = !fp; }
+    for (const k of [0, 2]) { const hl = train.cars[k].userData.hl; if (hl) hl.visible = !fp; }
     if (fp) {
       if (!drag) v.fpYaw *= Math.exp(-rdt * .8);
       const u = Math.min(.994, Math.max(.003, pos + gap)), p = curve.getPointAt(u), a = curve.getPointAt(Math.min(.999, u + .01)), dx = a.x - p.x, dz = a.z - p.z, c = Math.cos(v.fpYaw), sn = Math.sin(v.fpYaw);

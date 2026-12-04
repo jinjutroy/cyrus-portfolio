@@ -5,17 +5,17 @@ import type { Ctx } from './ctx.js';
 interface Move { s0: number; dir: number; D: number; ta: number; tc: number; v: number; acc: number; T: number; t: number }
 
 /**
- * The train: four cars on the curve, with smooth motion
+ * The train: three cars on the curve (cab, middle, tail), with smooth motion
  * (accelerate out of a station, cruise, brake into the next).
  * Position is a curve parameter u in 0..1; values outside that range hide the train in the tunnels.
  */
 export function buildTrain(ctx: Ctx) {
   const { T, sc, M, curve, gapU: gap } = ctx;
   const cars: THREE.Group[] = [];
-  for (let k = 0; k < 4; k++) {
+  for (let k = 0; k < 3; k++) {
     const car = new T.Group();
     // the lead car has the driver's cab; the train only runs forward, so the last car ends in a flat back with tail lights
-    const cab = k === 0, tail = k === 3;
+    const cab = k === 0, tail = k === 2;
     const body = new T.Mesh(new T.BoxGeometry(1.8, 1.7, 3.4), M(cab ? 0xe2412f : 0xf4f4f0, { roughness: .5 })); body.position.y = 1.2; body.castShadow = true; car.add(body);
     const stripe = new T.Mesh(new T.BoxGeometry(1.84, .3, 3.42), M(cab ? 0xffc23d : 0xe2412f)); stripe.position.y = .7; car.add(stripe);
     const win = new T.Mesh(new T.BoxGeometry(1.86, .6, 2.6), M(0x24333a, { roughness: .2, metalness: .4 })); win.position.y = 1.5; car.add(win);
