@@ -285,6 +285,21 @@ footer.band{padding-block:24px}
  .xp .exp li.l .xc::after{right:-29px}.xp .exp li.r .xc::after{left:-29px}
 }
 
+/* the line as a ride: a faded track, the filled part behind a small train car that follows the scroll; stops light up as it passes */
+.xp .exp::before{background:color-mix(in srgb,var(--jade) 22%,transparent)}
+.xp .xp-rail{position:absolute;top:6px;bottom:6px;left:8px;width:4px;pointer-events:none;z-index:1}
+.xp .xp-fill{position:absolute;inset:0;border-radius:2px;background:var(--jade);transform-origin:top;transform:scaleY(0);will-change:transform}
+.xp .xp-car{position:absolute;z-index:3;left:10px;top:-7px;width:14px;height:26px;border-radius:7px 7px 4px 4px;background:#e2412f;box-shadow:0 2px 6px rgba(0,0,0,.25);transform:translate(-50%,0);will-change:transform;transition:opacity .25s ease}
+.xp .xp-car i{position:absolute;left:3px;right:3px;top:4px;height:7px;border-radius:3px 3px 1px 1px;background:#cfeaf2}
+.xp .xp-car::after{content:"";position:absolute;left:3px;right:3px;bottom:5px;height:2px;border-radius:1px;background:rgba(255,255,255,.75)}
+.xp .xp-car.park{opacity:.85}
+.xp .exp li::before{z-index:2;border-color:color-mix(in srgb,var(--jade) 35%,var(--bg));transition:border-color .25s ease,background .25s ease,box-shadow .25s ease}
+.xp .exp li.on::before{border-color:var(--jade)}
+.xp .exp li.now:not(.on)::before{background:var(--bg);box-shadow:none}
+.xp .exp li.on.now::before{background:var(--jade);box-shadow:0 0 0 5px color-mix(in srgb,var(--jade) 22%,transparent)}
+.xp .exp.xp-static .xp-fill{transform:none}.xp .exp.xp-static .xp-car{display:none}
+@media(min-width:821px){.xp .xp-rail{left:calc(50% - 2px)}.xp .xp-car{left:50%}}
+
 /* skills: the core stack first and larger; in the groups, core skills stay filled and the rest are lighter bonus chips */
 .skills .core{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--jade) 7%,var(--bg));border:1px solid color-mix(in srgb,var(--jade) 25%,transparent)}
 .skills .core dt{font-size:14px;color:var(--jade-ink);font-weight:700}

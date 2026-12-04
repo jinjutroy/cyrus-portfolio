@@ -8,6 +8,7 @@ import { mountTickets } from './ui/tickets.js';
 import { mountControls } from './ui/controls.js';
 import { mountRecruiter } from './ui/recruiter.js';
 import { mountReveal } from './ui/reveal.js';
+import { mountXpLine } from './ui/xpline.js';
 
 const store = createAppStore(stations);
 applyUrlState(store, stations);
@@ -24,6 +25,7 @@ mountTickets(byId('tickets'), byId('done'), store, stations);
 mountControls(store);
 const hero = one('.hero');
 mountReveal(hero);
+mountXpLine(byId('exp'));
 
 // In dev, play with state from the console: yen.goTo(2), yen.setSky('night'), yen.toggleCab()
 if (import.meta.env.DEV) window.yen = store.getState();
