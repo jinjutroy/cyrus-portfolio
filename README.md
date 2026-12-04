@@ -23,12 +23,17 @@ years and Gameloft, to Knorex, and on to the airport, where the next stop is you
 
 ## What is in it
 
-- **Ride the line:** five stations, each a chapter of my career, with a station card, project tabs and tickets that
-  get a "Y" stamp as the train passes. Auto tour, cab view, drag to look around, Ctrl + scroll to zoom.
+- **Ride the line:** five stations, each a chapter of my career, with a short station card (See more for the
+  details), project tabs and tickets that get a "Y" stamp as the train passes. Auto tour, cab view, drag to look
+  around, Ctrl + scroll to zoom.
+- **Always one click from contact:** an intro card with an "Open to work" badge that folds into a small bar with
+  Email and CV after the first stop.
 - **A living city:** day, sunset and night skies that follow the visitor's clock, light rain, traffic, a ferry,
   patrol cars, a lighthouse beacon and a plane that takes off and lands at the last stop.
-- **Recruiter quick view:** summary, contact buttons, work history drawn as a metro line, top projects and skills,
-  all readable without the 3D.
+- **Recruiter quick view:** summary, contact buttons and key facts on one screen, work history on a metro line,
+  top project cards that open a details dialog, and skills with the core stack up front. All readable without the 3D.
+- **Fits any screen:** on short laptop screens the station card stays small so the map keeps the focus; on phones
+  the map and the card stack.
 - **Light and accessible:** the 3D loads only when the map is on screen and pauses when it is covered; lighter
   graphics on phones; keyboard controls and reduced-motion support.
 - **Findable:** recruiter content is pre-rendered into the HTML, with schema.org data, Open Graph and an `llms.txt`
