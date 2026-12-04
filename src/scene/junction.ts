@@ -8,7 +8,7 @@ import type { Ctx } from './ctx.js';
  */
 export function buildJunction(ctx: Ctx) {
   const { T, sc, M, curve, SU, gapU: gap } = ctx;
-  const J = SU[SU.length - 1] - gap * 4, P = curve.getPointAt(J), tg = curve.getTangentAt(J);
+  const J = SU[SU.length - 1] - gap * 3, P = curve.getPointAt(J), tg = curve.getTangentAt(J);
   const yaw = Math.atan2(tg.x, tg.z);
   const g = new T.Group(); sc.add(g);
 
