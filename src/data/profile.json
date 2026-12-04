@@ -1,0 +1,182 @@
+{
+  "name": "Bùi Ngọc Yên",
+  "headline": "Hi, I'm Yên.",
+  "role": "Frontend engineer · 5 years",
+  "intro": "ReactJS, NextJS and TypeScript. I build fast, accessible, animated web experiences, from global game sites at Gameloft to AI-assisted ad tech at Knorex. Ho Chi Minh City.",
+  "summary": "Software Engineer (frontend) with 5 years of experience building fast, accessible, animated web products with ReactJS, NextJS and TypeScript: marketing sites for global game titles at Gameloft, websites, web apps and admin panels, and AI-assisted ad tech at Knorex. Based in Ho Chi Minh City, Vietnam.",
+  "facts": [
+    {
+      "label": "Name",
+      "value": "Bùi Ngọc Yên"
+    },
+    {
+      "label": "Role",
+      "value": "Software Engineer, frontend (ReactJS, NextJS, TypeScript)"
+    },
+    {
+      "label": "Experience",
+      "value": "5 years: game marketing, CRM, ad tech, blockchain"
+    },
+    {
+      "label": "Now",
+      "value": "Software Engineer II at Knorex"
+    },
+    {
+      "label": "Location",
+      "value": "Ho Chi Minh City, Vietnam"
+    },
+    {
+      "label": "Education",
+      "value": "Information Technology, University of Science (2018 to 2021)"
+    },
+    {
+      "label": "Languages",
+      "value": "Vietnamese (native), English (intermediate)"
+    },
+    {
+      "label": "Email",
+      "value": "buingocyen055@gmail.com",
+      "email": true,
+      "href": "mailto:buingocyen055@gmail.com"
+    },
+    {
+      "label": "LinkedIn",
+      "value": "linkedin.com/in/buingocyen055",
+      "href": "https://www.linkedin.com/in/buingocyen055/"
+    },
+    {
+      "label": "CV",
+      "value": "View CV (PDF)",
+      "href": "https://drive.google.com/file/d/1CcoU5RMzpS9oyMC0hWiPdypROHNNLCW1/view?usp=sharing"
+    }
+  ],
+  "experience": [
+    {
+      "company": "Knorex",
+      "title": "Software Engineer II",
+      "start": "2026-01",
+      "dates": "01/2026 to now",
+      "summary": "Sole engineer rebuilding the AdsIntel ad creative Designer as an embeddable Preact and TypeScript widget, with a multi-agent AI workflow for implementation, QA and docs.",
+      "station": 3,
+      "tab": 0
+    },
+    {
+      "company": "Gameloft",
+      "title": "WMT Frontend Developer",
+      "start": "2023-10",
+      "end": "2025-12",
+      "dates": "10/2023 to 12/2025",
+      "summary": "Marketing sites for global game titles (Asphalt Legends, Disney Dreamlight Valley, Disney Speedstorm) with NextJS, Strapi CMS, Tailwind and GSAP.",
+      "station": 2,
+      "tab": 0
+    },
+    {
+      "company": "Estuary Solutions",
+      "title": "Junior Frontend Developer",
+      "start": "2022-06",
+      "end": "2023-10",
+      "dates": "06/2022 to 10/2023",
+      "summary": "Websites, web apps and admin panels across multiple projects, working with backend (.NET, NodeJS), mobile, UX/UI and BA/PM teams.",
+      "station": 1,
+      "tab": 1
+    },
+    {
+      "company": "Adstart Media",
+      "title": "Fresher Frontend Developer",
+      "start": "2021-10",
+      "end": "2022-04",
+      "dates": "10/2021 to 04/2022",
+      "summary": "Turned designed advertising landing pages into live ads for partner websites, pixel for pixel.",
+      "station": 1,
+      "tab": 0
+    }
+  ],
+  "education": {
+    "school": "University of Science",
+    "field": "Information Technology",
+    "dates": "2018 to 2021"
+  },
+  "skillGroups": [
+    {
+      "name": "Frontend",
+      "items": [
+        "ReactJS",
+        "NextJS",
+        "TypeScript",
+        "JavaScript",
+        "Preact",
+        "Remix"
+      ]
+    },
+    {
+      "name": "State and data",
+      "items": [
+        "React Query",
+        "Jotai",
+        "RESTful API"
+      ]
+    },
+    {
+      "name": "Styling",
+      "items": [
+        "Tailwind",
+        "SASS",
+        "PostCSS",
+        "MUI",
+        "Ant Design"
+      ]
+    },
+    {
+      "name": "Animation",
+      "items": [
+        "GSAP",
+        "Framer Motion"
+      ]
+    },
+    {
+      "name": "Web quality",
+      "items": [
+        "Accessibility",
+        "Performance",
+        "Google Analytics"
+      ]
+    },
+    {
+      "name": "CMS and backend",
+      "items": [
+        "Strapi CMS",
+        "NodeJS"
+      ]
+    },
+    {
+      "name": "Tooling",
+      "items": [
+        "Vite",
+        "Git",
+        "CI/CD",
+        "AWS",
+        "K8s",
+        "Helm"
+      ]
+    },
+    {
+      "name": "AI-assisted development",
+      "items": [
+        "Claude Code",
+        "Multi-agent workflows",
+        "Prompt and context engineering",
+        "AI guardrails and code review",
+        "Model selection"
+      ]
+    },
+    {
+      "name": "Design and process",
+      "items": [
+        "Figma",
+        "Agile/Scrum",
+        "Jira"
+      ]
+    }
+  ],
+  "footer": "© 2026 Bùi Ngọc Yên · An original 3D metro-island portfolio."
+}

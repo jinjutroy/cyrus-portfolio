@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bùi Ngọc Yên · Frontend Engineer (ReactJS, NextJS, TypeScript) · Portfolio</title>
+<meta name="description" content="Bùi Ngọc Yên (Bui Ngoc Yen), Software Engineer with 5 years of frontend experience in ReactJS, NextJS and TypeScript: Gameloft game marketing sites and AI-assisted ad tech at Knorex. Ho Chi Minh City, Vietnam. Experience, projects, skills, CV and contact.">
+<meta name="author" content="Bùi Ngọc Yên">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0f7b64">
+<!--seo:head-->
+</head>
+<body>
+<section class="hero" aria-label="3D career map">
+ <div class="stage"><canvas id="c" aria-label="3D journey from a countryside village into the city, with five stations. Use the station card buttons or arrow keys to ride."></canvas>
+ <div class="hint" id="hint">Loading the island…</div></div>
+ <div class="ov head">
+  <div class="title" id="intro"><!--seo:intro--></div>
+  <div class="btns">
+   <a class="btn pri" href="#recruiters">Recruiter quick view</a>
+   <button class="btn ico" id="sky" type="button" title="Sky"></button>
+   <button class="btn ico" id="fp" type="button" aria-pressed="false"></button>
+   <button class="btn ico" id="tour" type="button" aria-pressed="false"></button>
+  </div>
+  <div class="tip" id="tip" hidden><span>First icon changes the sky, the train is cab view, play starts an auto tour.</span><button type="button" aria-label="Close tip">×</button>
+  </div>
+ </div>
+ <div class="ov dock">
+  <div class="card" id="panel"></div>
+  <p class="sr" id="live" aria-live="polite"></p>
+  <div class="tix">
+   <p>Tickets · drag to turn · Ctrl + scroll to zoom · middle button to move</p>
+   <div class="tickets" id="tickets"></div>
+   <div class="done" id="done">Ride complete! Let's talk.</div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="recruiters" aria-labelledby="rq">
+ <div class="wrap hr">
+  <div>
+   <h2 id="rq">Recruiter quick view</h2>
+   <p class="lead" id="summary"><!--seo:summary--></p>
+   <div class="cta-row" id="cta"><!--seo:cta--></div>
+   <p class="note" id="copied" aria-live="polite"></p>
+   <dl class="facts" id="facts"><!--seo:facts--></dl>
+   <p class="note"><a href="#">Back to the ride ↑</a></p>
+  </div>
+  <div>
+   <h3 data-ic="line">Experience</h3>
+   <ol class="exp" id="exp"><!--seo:exp--></ol>
+   <h3 data-ic="projects" style="margin-top:28px">Top projects</h3>
+   <div class="proj" id="proj"><!--seo:proj--></div>
+   <h3 data-ic="skills" style="margin-top:28px">Skills</h3>
+   <dl class="facts skills" id="skills"><!--seo:skills--></dl>
+  </div>
+ </div>
+</section>
+<footer class="band"><div class="wrap foot" id="foot"><!--seo:foot--></div></footer>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

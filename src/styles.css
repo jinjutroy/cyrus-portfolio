@@ -1,0 +1,193 @@
+/* VOICE: playful and warm, but a recruiter finds the facts in one click
+   IDEA: a toy metro island at golden hour; your career is the train line
+   PICTURE: full-screen 3D island, elevated jade track, 7 stations, a red train you ride
+   COLOUR and TYPE: sky peach to blue, jade track, tomato train, sunflower roofs; Be Vietnam Pro
+   LAYOUT: 3D hero fills the first screen with overlay title, station card and tickets; recruiter band below */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1714);--ink:light-dark(#13161c,#eef3f1);--mute:light-dark(#5b6470,#a9b6b1);
+--jade:#11896f;--tomato:#e2412f;--sun:#ffc23d;--panel:light-dark(rgba(255,255,255,.92),rgba(13,23,20,.9));--line:light-dark(#dfe7e4,#25352f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Be Vietnam Pro',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Be Vietnam Pro',system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,56px);font-weight:700;letter-spacing:-.01em}h2{font-size:clamp(26px,3.4vw,40px)}h3{font-size:21px}
+a{color:inherit}
+.hero{position:relative;height:100svh;min-height:560px;background:linear-gradient(#ffd7b0,#9fd3e6 70%);overflow:hidden}
+.stage{position:absolute;inset:0}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+#c:active{cursor:grabbing}
+.ov{position:absolute;pointer-events:none;z-index:2}
+.ov>*{pointer-events:auto}
+.head{top:0;left:0;right:0;padding:20px max(4vw,16px);display:flex;flex-wrap:wrap;gap:14px 24px;justify-content:space-between;align-items:start}
+.title{background:var(--panel);padding:16px 20px;border-radius:18px;max-width:460px;box-shadow:0 8px 30px rgba(0,0,0,.12)}
+.title p{margin:8px 0 0;color:var(--mute)}.title b{color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{min-height:44px;padding:10px 18px;border-radius:999px;border:2px solid var(--ink);background:var(--panel);color:var(--ink);font:600 15px 'Be Vietnam Pro',system-ui,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn.pri{background:var(--jade);border-color:var(--jade);color:#fff}
+.btn[disabled]{opacity:.4;cursor:default}
+.btn:focus-visible,.stamp:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.dock{left:max(4vw,16px);right:max(4vw,16px);bottom:18px;display:grid;grid-template-columns:minmax(0,560px) auto;gap:14px;justify-content:space-between;align-items:end}
+.card{background:var(--panel);border-radius:20px;padding:18px 20px;box-shadow:0 10px 34px rgba(0,0,0,.16);max-height:44svh;overflow:auto}
+.kick{font:600 13px 'Be Vietnam Pro',system-ui,sans-serif;color:var(--jade);margin:0 0 6px}
+.card p{margin:8px 0 0}.card ul{margin:8px 0 0;padding-left:20px}
+.nav{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.tix{background:var(--panel);border-radius:20px;padding:14px;box-shadow:0 10px 34px rgba(0,0,0,.16)}
+.tix p{margin:0 0 8px;font:600 13px 'Be Vietnam Pro',system-ui,sans-serif;color:var(--mute)}
+.tickets{display:grid;gap:6px}
+.stamp{width:52px;height:52px;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center;text-align:center;font:600 10px/1.1 'Be Vietnam Pro',system-ui,sans-serif;color:var(--mute);background:transparent;cursor:pointer;padding:4px}
+.stamp.on{border:3px solid var(--tomato);color:var(--tomato);transform:rotate(-8deg);animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(1.5) rotate(-25deg);opacity:0}100%{transform:scale(1) rotate(-8deg);opacity:1}}
+.tabs{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}.tab{min-height:40px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:600 14px 'Be Vietnam Pro',system-ui,sans-serif;cursor:pointer}.tab[aria-selected=true]{background:#2f6fb3;border-color:#2f6fb3;color:#fff}.tab:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.dots{display:flex;gap:3px;justify-content:center;margin-top:2px}.dots i{width:6px;height:6px;border-radius:50%;border:1.5px solid currentColor;display:block}.dots i.on{background:var(--tomato);border-color:var(--tomato)}
+.stamp{flex-direction:column}
+.done{display:none;margin-top:8px;font-weight:600;color:var(--tomato);font-size:14px}.done.show{display:block}
+.hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;background:var(--panel);padding:12px 18px;border-radius:14px;font-weight:600;display:none}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.hr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px;align-items:start}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;margin:18px 0 0}
+.facts dt{color:var(--mute)}.facts dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+.proj{display:grid;gap:12px;margin-top:14px}.proj article{border-left:6px solid var(--tomato);padding:6px 0 6px 16px}.proj p{margin:4px 0 0;color:var(--mute)}
+.note{font-size:13px;color:var(--mute)}
+footer{border-top:1px solid var(--line)}
+@media(max-width:820px){.dock{grid-template-columns:minmax(0,1fr)}.hr{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.hero{height:auto;min-height:0;display:flex;flex-direction:column}
+ .ov{position:static}.head{order:1;padding:8px 8px 4px;gap:8px}.title{max-width:none;width:100%;box-shadow:none}
+ .stage{position:relative;order:2;height:min(118vw,64svh);min-height:320px;margin:0}
+ .dock{order:3;padding:4px 8px 12px;gap:8px}.card{max-height:none}.stamp{width:100%;aspect-ratio:1;height:auto}}
+@media(max-width:600px){.title{padding:12px 14px}.title p{font-size:14px}.stamp{width:40px;height:40px;font-size:8px}.tickets{gap:4px}.head{padding:12px}.btn{padding:8px 14px;font-size:14px}}
+/* station card spacing, on a 4/8/12/16/24 scale */
+.card{padding:20px 24px;max-height:max(44svh,calc(100svh - 240px));scrollbar-width:thin;scrollbar-color:var(--line) transparent;scrollbar-gutter:stable}
+.card .kick{margin:0 0 8px;line-height:1.3}
+.card h3+.note{margin:4px 0 0!important}
+.card .tabs{margin-top:16px;gap:8px}
+.card [role=tabpanel]{margin-top:16px}
+.card [role=tabpanel]>:first-child{margin-top:0}
+.card p,.card ul{margin:12px 0 0}
+.card li+li{margin-top:4px}
+.card .nav{margin-top:24px;gap:12px}
+@media(max-width:700px){.card{padding:16px;max-height:none}}
+/* icon buttons and ticket labels */
+.btn.ico{width:44px;padding:0;justify-content:center;flex:none}
+.stamp .lbl{display:block;white-space:nowrap;font-size:11px;line-height:1.1}
+@media(max-width:600px){.btn.ico{width:40px;min-height:40px;padding:0}.stamp .lbl{font-size:9px;padding:0 2px}}
+/* UI review pass: contrast, labels, tickets, short screens */
+:root{--jade:#0f7b64;--jade-ink:light-dark(#0f7b64,#3cc39f);--tomato-ink:light-dark(#c8372a,#ff7a66);--line-strong:light-dark(#7d8c87,#66786f)}
+.kick{color:var(--jade-ink)}
+.title .role{margin:6px 0 0;font:700 17px/1.35 'Be Vietnam Pro',system-ui,sans-serif;color:var(--ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
+.tab[aria-selected=true]{background:var(--st,#2f6fb3);border-color:var(--st,#2f6fb3)}
+.tickets{gap:6px}
+.stamp{width:auto;min-width:72px;height:56px;border-radius:14px;border:2px dashed var(--line-strong);padding:4px 8px;font:600 12px/1.15 'Be Vietnam Pro',system-ui,sans-serif}
+.stamp .lbl{white-space:normal;font-size:12px}
+.stamp.on{border:2px solid var(--tomato-ink);color:var(--tomato-ink);transform:rotate(-4deg);animation:pop2 .35s ease}
+@keyframes pop2{0%{transform:scale(1.4) rotate(-18deg);opacity:0}100%{transform:scale(1) rotate(-4deg);opacity:1}}
+.dots i.on{background:var(--tomato-ink);border-color:var(--tomato-ink)}
+.done{color:var(--tomato-ink)}
+.btn.ico .ico-t{display:none}
+@media(min-width:1000px) and (pointer:fine){.btn.ico{width:auto;padding:0 16px 0 12px;gap:8px}.btn.ico .ico-t{display:inline}}
+.tip{flex-basis:100%;display:flex;gap:8px;align-items:center;justify-content:space-between;background:var(--panel);border-radius:12px;padding:8px 8px 8px 12px;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.12)}
+.tip[hidden]{display:none}
+.tip button{border:0;background:none;color:var(--ink);font-size:22px;min-width:36px;min-height:36px;cursor:pointer}
+.more,.link{background:none;border:0;padding:0;color:var(--jade-ink);font:600 14px 'Be Vietnam Pro',system-ui,sans-serif;text-decoration:underline;cursor:pointer;min-height:32px}
+.more{display:none;margin-top:8px}
+.link{display:inline-block;margin-top:4px}
+@media(min-width:701px) and (max-height:820px){.card:not(.open) .bd>:nth-child(n+3){display:none}.card .more{display:inline-block}
+ .card .nav{position:sticky;bottom:-20px;margin:16px -24px -20px;padding:12px 24px 20px;background:var(--panel);backdrop-filter:blur(6px)}}
+@media(max-width:700px){.dock .tix{order:-1}.stamp{width:100%;min-width:0;height:56px;aspect-ratio:auto;padding:2px 4px}}
+@media(max-width:600px){.stamp{width:100%;height:56px;font-size:12px}.stamp .lbl{font-size:12px;padding:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+/* metro line display: progress while the train rides to the next stop */
+.tickets{position:relative}
+.tickets .line{position:absolute;left:0;right:0;bottom:-8px;height:2px;pointer-events:none;background:var(--line);border-radius:1px}
+.line .fill{position:absolute;top:0;height:2px;left:var(--a,0);width:max(0px,calc(var(--x,0px) - var(--a,0px)));background:var(--jade);border-radius:2px}
+.line .car{position:absolute;top:50%;left:var(--x,0);width:12px;height:6px;margin:-3px 0 0 -6px;border-radius:3px 4px 4px 3px;background:var(--tomato);box-shadow:0 0 0 1.5px var(--bg)}
+.stamp.next{border-style:solid;border-color:var(--jade);color:var(--jade-ink);animation:nextp 1.1s ease-in-out infinite}
+@keyframes nextp{50%{box-shadow:0 0 0 4px rgba(15,123,100,.18)}}
+.tix p .ride{color:var(--jade-ink);font-weight:700}
+.tix p .ride::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--jade);margin-right:7px;vertical-align:1px;animation:blink 1s steps(2) infinite}
+.tix p .ride.arrived::before{background:var(--tomato);animation:none}
+@keyframes blink{50%{opacity:.2}}
+.tix{padding-bottom:16px}
+@media(prefers-reduced-motion:reduce){.stamp.next,.tix p .ride::before{animation:none}}
+
+/* page colours follow the sky of the map: light by day, warm at sunrise and sunset, dark at night */
+:root[data-sky=night]{color-scheme:dark}
+:root[data-sky=day],:root[data-sky=sunrise],:root[data-sky=sunset]{color-scheme:light}
+:root[data-sky=sunrise],:root[data-sky=sunset]{--bg:#fff8f1;--panel:rgba(255,248,240,.93);--line:#f1ddcc;--mute:#5d5f68}
+body,.title,.card,.tix,.btn{transition:background-color .8s ease,color .8s ease,border-color .8s ease}
+.kick{color:var(--jade-ink)}
+
+/* readability for recruiters: no text under 12px on desktop or 11px on phones */
+.stamp{font-size:12px}
+@media(max-width:600px){.stamp{font-size:11px}.stamp .lbl{font-size:11px;line-height:1.15}}
+h2,h3{letter-spacing:-.005em}
+.note{font-size:14px;line-height:1.5}
+
+/* parallax: the map stays pinned while the recruiter section slides up over it.
+   Only where the map fits one screen: on phones the hero is taller than the screen, so it scrolls normally. */
+.hero~.band{position:relative;z-index:1;background:var(--bg)}
+.hero+.band{border-radius:28px 28px 0 0;box-shadow:0 -18px 40px rgba(0,0,0,.18)}
+@media(min-width:701px) and (min-height:561px){
+ .hero{position:sticky;top:0;z-index:0}
+ .hero>.stage{transform:scale(calc(1 - var(--cover,0) * .06));transform-origin:50% 30%}
+ .hero>.ov{opacity:calc(1 - var(--cover,0) * 1.6)}
+ .hero::after{content:"";position:absolute;inset:0;background:#000;opacity:calc(var(--cover,0) * .35);pointer-events:none;z-index:3}
+}
+@media(prefers-reduced-motion:reduce){.hero>.stage{transform:none}}
+/* call to action at the last stop */
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.cta .btn[aria-disabled]{opacity:.5;cursor:default;border-style:dashed}
+/* entrance animations (ui/reveal.js); fill-mode backwards so the parallax opacity takes over afterwards */
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes fadein{from{opacity:0}}
+@keyframes draw{from{transform:scaleX(0)}}
+.hero.intro>.stage{animation:fadein .6s ease-out backwards}
+.hero.intro .head>.title{animation:rise .5s ease-out .1s backwards}
+.hero.intro .head>.btns{animation:rise .5s ease-out .2s backwards}
+.hero.intro .dock>.card{animation:rise .55s ease-out .3s backwards}
+.hero.intro .tickets .line{transform-origin:0 50%;animation:draw .6s ease-out .45s backwards}
+.hero.intro .tickets .stamp{animation:rise .4s ease-out backwards!important;animation-delay:calc(.5s + var(--i,0) * .08s)!important}
+.rv-group .rv,.rv-group.rv{opacity:0;transform:translateY(16px)}
+.rv-group.in .rv,.rv-group.in.rv{opacity:1;transform:none;transition:opacity .5s ease-out,transform .5s ease-out;transition-delay:var(--d,0s)}
+/* footer */
+.foot{display:grid;grid-template-columns:1fr auto;gap:14px 32px;align-items:center}
+.foot .who{display:flex;flex-direction:column;gap:2px}
+.foot .who b{font-size:18px}
+.foot .who span,.foot .copy{color:var(--mute);font-size:14px}
+.foot .links{display:flex;flex-wrap:wrap;gap:8px 20px;font-weight:600}
+.foot .links a{color:var(--jade-ink);text-decoration:none}
+.foot .links a:hover{text-decoration:underline}
+.foot .links span{opacity:.55}
+.foot .copy{grid-column:1/-1;margin:0;padding-top:14px;border-top:1px solid var(--line)}
+@media(max-width:700px){.foot{grid-template-columns:1fr}}
+/* passed tickets get a validation stamp: a "Y" in a circle on the top-right corner */
+.stamp{position:relative}
+.stamp.on::after{content:"Y";position:absolute;top:-8px;right:-8px;width:20px;height:20px;border-radius:50%;box-sizing:border-box;border:2px solid var(--tomato-ink);box-shadow:inset 0 0 0 1.5px var(--panel),inset 0 0 0 2.5px var(--tomato-ink);background:var(--panel);color:var(--tomato-ink);font:700 10px/16px 'Be Vietnam Pro',system-ui,sans-serif;text-align:center;transform:rotate(14deg);animation:ystamp .3s ease-out .15s backwards;pointer-events:none}
+@keyframes ystamp{from{opacity:0;transform:scale(1.8) rotate(-10deg)}}
+@media(max-width:600px){.stamp.on::after{width:18px;height:18px;line-height:14px;font-size:9px;top:-6px;right:-6px}}
+/* thank-you note at the top of the footer, with the same "Y" validation stamp as the tickets */
+.foot .thanks{grid-column:1/-1;display:flex;gap:16px;align-items:center;padding-bottom:18px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+.foot .thanks h2{margin:0 0 4px;font-size:clamp(20px,2.2vw,26px)}
+.foot .thanks p{margin:0;color:var(--mute);font-size:15px;max-width:60ch}
+.foot .tk{flex:none;width:48px;height:48px;border-radius:50%;box-sizing:border-box;border:2.5px solid var(--tomato-ink);box-shadow:inset 0 0 0 3px var(--bg),inset 0 0 0 5px var(--tomato-ink);color:var(--tomato-ink);font:700 22px/43px 'Be Vietnam Pro',system-ui,sans-serif;text-align:center;transform:rotate(-12deg)}
+/* top projects: a soft jade accent instead of the bright tomato bar */
+.proj article{border-left:3px solid color-mix(in srgb,var(--jade) 60%,transparent);background:color-mix(in srgb,var(--jade) 5%,transparent);border-radius:0 10px 10px 0;padding:10px 14px 10px 16px}
+/* recruiter view: summary, contact buttons, map-style icons, experience as a metro line */
+.hr .lead{font-size:17px;line-height:1.6;margin:10px 0 0;max-width:60ch}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.ic{flex:none;vertical-align:-3px;margin-right:8px;color:var(--jade-ink)}
+.facts dt{display:flex;align-items:flex-start;white-space:nowrap}
+.hr h3{display:flex;align-items:center}
+.hr h3 .ic{width:22px;height:22px}
+.exp{list-style:none;margin:14px 0 0;padding:0 0 0 26px;position:relative}
+.exp::before{content:"";position:absolute;left:8px;top:8px;bottom:14px;width:4px;border-radius:2px;background:var(--jade)}
+.exp li{position:relative;padding:0 0 18px}
+.exp li::before{content:"";position:absolute;left:-25px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:3px solid var(--jade)}
+.exp li.now::before{background:var(--jade);box-shadow:0 0 0 5px color-mix(in srgb,var(--jade) 22%,transparent)}
+.exp li.edu::before{border-style:dashed}
+.exp .when{margin:0;font-size:13px;font-weight:600;color:var(--jade-ink)}
+.exp h4{margin:2px 0 4px;font-size:16px}
+.exp h4 span{font-weight:500;color:var(--mute)}
+.exp li>p:not(.when){margin:0 0 2px;color:var(--mute)}
+.skills dd{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:500;background:color-mix(in srgb,var(--jade) 9%,transparent);border:1px solid color-mix(in srgb,var(--jade) 22%,transparent)}

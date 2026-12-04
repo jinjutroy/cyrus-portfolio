@@ -1,0 +1,101 @@
+[
+  {
+    "id": "hometown",
+    "name": "Hometown",
+    "short": "Home",
+    "color": "#11896f",
+    "title": "Where it all started",
+    "anchor": [-80, 1],
+    "clearRadius": 5,
+    "scale": [1.35, 1, 1.5],
+    "body": "<p>Every line starts somewhere. Mine starts here, before the city, before the first commit.</p><p>I studied <b>Information Technology at the University of Science</b> (2018 to 2021), then moved into frontend work: turning designs into fast, accessible, animated web experiences.</p><p>Hop on: the train follows my path into the city. In a hurry? The recruiter quick view has everything on one screen.</p>"
+  },
+  {
+    "id": "first-jobs",
+    "name": "Junior years",
+    "short": "Jobs",
+    "color": "#2f6fb3",
+    "title": "Junior years: Fresher to Junior Frontend",
+    "subtitle": "2021 to 2023 · two companies, one craft",
+    "anchor": [-10, 16],
+    "clearRadius": 10,
+    "building": "office",
+    "roofSign": "Adstart · Estuary",
+    "tabs": [
+      {
+        "name": "Adstart Media",
+        "sign": "Adstart",
+        "signColor": "#e2412f",
+        "summary": "Fresher Frontend Developer, 10/2021 to 4/2022",
+        "body": "<p><b>Fresher Frontend Developer</b> · 10/2021 to 4/2022</p><ul><li>Turned designed advertising landing pages into live ads for partner websites.</li><li>Matched the designs closely, pixel by pixel.</li></ul>"
+      },
+      {
+        "name": "Estuary Solutions",
+        "sign": "Estuary",
+        "signColor": "#11896f",
+        "summary": "Junior Frontend Developer, 6/2022 to 10/2023",
+        "body": "<p><b>Junior Frontend Developer</b> · 6/2022 to 10/2023</p><ul><li>Built websites, web apps and admin panels across multiple projects, matching UX/UI designs.</li><li>Fixed bugs, wrote test cases and tested releases through development and operation.</li><li>Worked with Backend (.NET, NodeJS), Mobile, UX/UI and BA/PM teams.</li></ul>"
+      }
+    ]
+  },
+  {
+    "id": "gameloft",
+    "name": "Gameloft",
+    "short": "Game",
+    "color": "#7a5cc8",
+    "title": "Gameloft, WMT Frontend Developer",
+    "subtitle": "10/2023 to 12/2025 · marketing sites for global game titles",
+    "anchor": [18, 3],
+    "clearRadius": 8,
+    "building": "kit",
+    "roofSign": "Gameloft",
+    "tabs": [
+      {
+        "name": "Asphalt Legends",
+        "project": true,
+        "summary": "Porsche of Legends event series: 5 weekly polls, 30K to 60K votes each",
+        "body": "<p><a href=\"https://asphaltlegends.com/\" target=\"_blank\" rel=\"noopener\">asphaltlegends.com</a> · team of 20</p><p>Delivered the <a href=\"https://asphaltlegends.com/event/porscheoflegends\" target=\"_blank\" rel=\"noopener\">Porsche of Legends</a> event series: <b>5 weekly polls with 30K to 60K votes each</b>, across release phases about 20 days apart.</p><ul><li>Built a dynamic, responsive marketing site with smooth animations and high performance.</li><li>Responsive animations and optimized assets for WebGL car showcases.</li><li>Worked with designers and QA for a seamless multi-device experience.</li></ul><p class=\"note\">NextJS, Strapi CMS, TypeScript, Tailwind, GSAP, Framer Motion, Jotai</p>",
+        "url": "https://asphaltlegends.com/"
+      },
+      {
+        "name": "Dreamlight Valley",
+        "project": true,
+        "summary": "Interactive marketing site with GSAP parallax, tuned for performance",
+        "body": "<p><a href=\"https://disneydreamlightvalley.com/\" target=\"_blank\" rel=\"noopener\">disneydreamlightvalley.com</a> · team of 20</p><ul><li>Developed an interactive marketing site with smooth animations and optimized responsiveness.</li><li>GSAP parallax animations optimized for high performance.</li><li>Performance tuning and animation consistency across pages.</li></ul><p class=\"note\">NextJS, Strapi CMS, Tailwind, GSAP, Framer Motion, Jotai</p>",
+        "url": "https://disneydreamlightvalley.com/"
+      },
+      {
+        "name": "Speedstorm",
+        "project": true,
+        "summary": "Animated, responsive seasons pages for in-game updates",
+        "body": "<p><a href=\"https://disneyspeedstorm.com\" target=\"_blank\" rel=\"noopener\">disneyspeedstorm.com</a> · Seasons page · team of 20</p><ul><li>Created animated, responsive seasonal pages showcasing in-game updates and content.</li><li>Worked with backend and design teams on pixel-perfect experiences.</li></ul><p>Across Gameloft sites I also implemented <b>accessibility, user consent and Google Analytics</b>, and supported deployment workflows.</p><p class=\"note\">NextJS, Strapi CMS, Tailwind, GSAP, Framer Motion, Jotai</p>",
+        "url": "https://disneyspeedstorm.com"
+      }
+    ]
+  },
+  {
+    "id": "knorex",
+    "name": "Knorex",
+    "short": "Now",
+    "color": "#ffc23d",
+    "title": "Knorex, Software Engineer II",
+    "subtitle": "01/2026 to now",
+    "anchor": [23, -12],
+    "clearRadius": 5,
+    "project": true,
+    "summary": "Sole engineer rebuilding the AdsIntel ad creative Designer with a multi-agent AI workflow",
+    "body": "<p>Sole engineer rebuilding the <b>AdsIntel ad creative Designer</b> for the XPO platform as an embeddable widget (Preact, TypeScript, Vite), reusing the existing APIs.</p><ul><li>Owned planning end to end: 6-week roadmap, architecture docs, screen map and MVP scope.</li><li>Designed a <b>multi-agent AI workflow</b>: a Manager agent coordinates implementation, QA and docs agents, and lead agents review code before it reaches me.</li><li>Balanced cost and quality with model tiers per role and minimal, targeted context per agent.</li><li>Wrote agent guardrails and flow audits so legacy creatives and data keep working.</li><li>Worked with Design and management on layouts, scope and the merge with the KAI Ads editor.</li></ul>",
+    "building": "tower",
+    "roofSign": "Knorex"
+  },
+  {
+    "id": "contact",
+    "name": "Your team",
+    "short": "Hello",
+    "color": "#e2412f",
+    "title": "Next stop: your team",
+    "anchor": [38, -15],
+    "clearRadius": 5,
+    "body": "<p>This is where I work today: 5 years of frontend across game marketing, CRM, ad tech and blockchain products. The line does not end here. The track runs on to the airport, where your team and I take off together. If your team builds fast, polished web products with ReactJS, NextJS and TypeScript, let's talk.</p><p class=\"cta\"><a class=\"btn pri\" href=\"mailto:buingocyen055@gmail.com\">Email me</a><a class=\"btn\" href=\"https://www.linkedin.com/in/buingocyen055/\" target=\"_blank\" rel=\"noopener\">LinkedIn</a><a class=\"btn\" href=\"https://drive.google.com/file/d/1CcoU5RMzpS9oyMC0hWiPdypROHNNLCW1/view?usp=sharing\" target=\"_blank\" rel=\"noopener\">View CV</a></p>"
+  }
+]
