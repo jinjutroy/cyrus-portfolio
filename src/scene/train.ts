@@ -21,17 +21,20 @@ export function buildTrain(ctx: Ctx) {
     const win = new T.Mesh(new T.BoxGeometry(1.86, .6, 2.6), M(0x24333a, { roughness: .2, metalness: .4 })); win.position.y = 1.5; car.add(win);
     if (cab) {
       const nose = new T.Mesh(new T.BoxGeometry(1.7, 1, 0.8), M(0xe2412f)); nose.position.set(0, 1, 1.9 * dirZ); car.add(nose);
-      const lamp = new T.Mesh(new T.SphereGeometry(.18, 8, 8), new T.MeshBasicMaterial({ color: 0xfff2b0 })); lamp.position.set(0, 1.2, 2.32 * dirZ); car.add(lamp); if (!k) car.userData.hl = lamp;
+      const lamp = new T.Mesh(new T.SphereGeometry(.18, 8, 8), new T.MeshBasicMaterial({ color: 0xfff2b0 })); lamp.position.set(0, 1.2, 2.32 * dirZ); car.add(lamp); car.userData.hl = lamp;
     }
     sc.add(car); cars.push(car);
   }
   const LEN = curve.getLength(), ACC = 6, VMAX = 15;
-  const m: { pos: number; target: number; dir: number; tm: Move | null } = { pos: ctx.SU[0], target: ctx.SU[0], dir: 0, tm: null };
-  const startMove = (to: number) => {
+  /** pos/target: now and the end of the ride; s0: where the ride began; legs: stops still ahead; wait: dwell left at a stop */
+  const m: { pos: number; target: number; dir: number; tm: Move | null; s0: number; legs: number[]; wait: number } = { pos: ctx.SU[0], target: ctx.SU[0], dir: 0, tm: null, s0: ctx.SU[0], legs: [], wait: 0 };
+  const DWELL = .6;
+  const startMove = (to: number, quick = false) => {
     // the ride is always shown, even with reduced motion: the visitor asked for it, and the camera follows the train
     const D = Math.abs(to - m.pos) * LEN; if (D < .01) { m.pos = to; m.tm = null; return; }
     // long trips (for example back to the first stop) run faster, so no ride takes much more than ~6 s
-    const vmax = Math.max(VMAX, D / 5), acc = Math.max(ACC, vmax / 1.3);
+    // a ride with stops on the way runs each leg briskly, so the whole trip stays short
+    const vmax = Math.max(VMAX, D / (quick ? 1.2 : 5)), acc = Math.max(ACC, vmax / (quick ? .8 : 1.3));
     const ta = Math.min(vmax / acc, Math.sqrt(D / acc)), v = acc * ta, tc = Math.max(0, (D - acc * ta * ta) / v);
     m.dir = Math.sign(to - m.pos);
     m.tm = { s0: m.pos, dir: Math.sign(to - m.pos), D, ta, tc, v, acc, T: 2 * ta + tc, t: 0 };
@@ -40,7 +43,12 @@ export function buildTrain(ctx: Ctx) {
     const tm = m.tm; if (!tm) return;
     tm.t = Math.min(tm.T, tm.t + dt); const { t, ta, tc, v, acc, T: TT, D } = tm;
     const sd = t < ta ? .5 * acc * t * t : t < ta + tc ? .5 * acc * ta * ta + v * (t - ta) : D - .5 * acc * (TT - t) ** 2;
-    m.pos = tm.s0 + tm.dir * sd / LEN; if (tm.t >= TT) { m.pos = m.target; m.tm = null; }
+    m.pos = tm.s0 + tm.dir * sd / LEN;
+    if (tm.t >= TT) { m.pos = tm.s0 + tm.dir * D / LEN; m.tm = null; if (m.legs.length) m.wait = DWELL; else m.pos = m.target; }
+  };
+  const tick = (dt: number) => {
+    if (!m.tm && m.legs.length) { m.wait -= dt; if (m.wait <= 0) startMove(m.legs.shift()!, true); return; }
+    step(dt);
   };
   const place = () => {
     cars.forEach((c, k) => {
@@ -49,8 +57,13 @@ export function buildTrain(ctx: Ctx) {
     });
   };
   /** Ride to curve position u. Going backwards the train reverses along the track (no jump), so the camera can follow. */
-  const rideTo = (u: number) => { m.target = u; startMove(u); };
+  const rideTo = (u: number, stops: number[] = []) => {
+    m.target = u; m.s0 = m.pos; m.wait = 0;
+    const dir = Math.sign(u - m.pos), on = stops.filter(x => (x - m.pos) * dir > 1e-4 && (u - x) * dir > 1e-4).sort((a, b) => (a - b) * dir);
+    m.legs = [...on.slice(1), u]; if (!on.length) m.legs = [];
+    startMove(on.length ? on[0] : u, on.length > 0);
+  };
   /** Leave the last station into the end tunnel. */
-  const exit = () => { m.target = 1 + 2.5 * gap; startMove(m.target); };
-  return { cars, m, step, place, rideTo, exit, get moving() { return !!m.tm; }, /** the cab in front for the last ride's direction */ get head() { return m.dir < 0 ? cars[3] : cars[0]; } };
+  const exit = () => { m.target = 1 + 2.5 * gap; m.s0 = m.pos; m.legs = []; startMove(m.target); };
+  return { cars, m, step: tick, place, rideTo, exit, get moving() { return !!m.tm || m.legs.length > 0; }, /** the cab in front for the last ride's direction */ get head() { return m.dir < 0 ? cars[3] : cars[0]; } };
 }

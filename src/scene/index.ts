@@ -89,7 +89,8 @@ export function createScene(canvas: HTMLCanvasElement, store: AppStore, stations
   // store -> scene
   let leaveT = 0, tour = 0, tourSteps = 0, tourLoops = 0;
   store.subscribe((s, p) => {
-    if (s.rideId !== p.rideId) { train.rideTo(ctx.SU[s.station]); leaveT = 0; camera.v.idle = 0; camera.v.pan.set(0, 0); } // a new ride re-centres on the train
+    if (s.rideId !== p.rideId) { train.rideTo(ctx.SU[s.station], ctx.red ? [] : ctx.SU.slice(0, N)); // a short stop at each station on the way
+      leaveT = 0; camera.v.idle = 0; camera.v.pan.set(0, 0); } // a new ride re-centres on the train
     if (s.cabView !== p.cabView) { camera.v.fpYaw = 0; size(); }
     if (s.autoTour && !p.autoTour) { tour = 0; tourSteps = 0; tourLoops = 0; }
   });
@@ -124,12 +125,12 @@ export function createScene(canvas: HTMLCanvasElement, store: AppStore, stations
     const riding = train.moving && m.target <= 1;
     if (s.trainMoving !== riding) store.setState({ trainMoving: riding, rideP: riding ? 0 : 1 });
     // a ticket is validated as soon as the train passes its station, even without stopping there
-    if (riding && m.tm) for (let i = 0; i < N; i++) {
-      if (m.tm.dir > 0 && i !== s.station && !s.visited.has(i) && ctx.SU[i] > m.tm.s0 && ctx.SU[i] <= m.pos) { store.setState({ visited: new Set(store.getState().visited).add(i) }); break; }
+    if (riding) for (let i = 0; i < N; i++) {
+      if (m.dir > 0 && i !== s.station && !s.visited.has(i) && ctx.SU[i] > m.s0 && ctx.SU[i] <= m.pos + 1e-6) { store.setState({ visited: new Set(store.getState().visited).add(i) }); break; }
       // riding back, the stops the train leaves behind lose their stamp, so the tickets match the line
-      if (m.tm.dir < 0 && i > s.station && s.visited.has(i) && ctx.SU[i] > m.pos + 1e-4) { const v = new Set(store.getState().visited); v.delete(i); store.setState({ visited: v }); break; }
+      if (m.dir < 0 && i > s.station && s.visited.has(i) && ctx.SU[i] > m.pos + 1e-4) { const v = new Set(store.getState().visited); v.delete(i); store.setState({ visited: v }); break; }
     }
-    if (riding) { const rp = Math.round(Math.max(0, Math.min(1, (m.pos - m.tm!.s0) / ((m.target - m.tm!.s0) || 1))) * 100) / 100; if (rp !== s.rideP) store.setState({ rideP: rp }); }
+    if (riding) { const rp = Math.round(Math.max(0, Math.min(1, (m.pos - m.s0) / ((m.target - m.s0) || 1))) * 100) / 100; if (rp !== s.rideP) store.setState({ rideP: rp }); }
     stationsView.update(now, cur, s.cabView);
     camera.update(rdt, dt);
     sky.update(now);
