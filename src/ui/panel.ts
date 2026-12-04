@@ -18,16 +18,16 @@ export function mountPanel(el: HTMLElement, store: AppStore, stations: Station[]
     const sum = (t ? t.summary : s.summary) || tmp.querySelector('p')?.textContent || '';
     return { s, t, tech, body, sum, cta: tmp.querySelector('.cta')?.outerHTML ?? '' };
   };
+  const sub = (t?: string) => { if (!t) return ''; const [d, ...r] = t.split(' · '); return d + (r.length ? `<span class="sub-x"> · ${r.join(' · ')}</span>` : ''); };
   const render = (st: AppState) => {
     const { station: cur, tab } = st, { s, tech, body, sum, cta } = part(st);
     const content = body + (tech.length ? `<p class="note">${tech.join(', ')}</p>` : '');
     const tabs = s.tabs
-      ? `<p class="note" style="margin:4px 0 0">${s.subtitle}</p><div class="tabs" role="tablist" aria-label="${s.name} projects">${s.tabs.map((t, j) => `<button class="tab" role="tab" type="button" id="tab-${j}" data-t="${j}" aria-selected="${j === tab}" aria-controls="tabpanel" tabindex="${j === tab ? 0 : -1}">${t.name}</button>`).join('')}</div>`
-      : (s.subtitle ? `<p class="note" style="margin:4px 0 0">${s.subtitle}</p>` : '');
-    const chips = tech.length ? `<p class="chips">${tech.slice(0, 3).map(x => `<span>${x}</span>`).join('')}</p>` : '';
+      ? `<p class="note" style="margin:4px 0 0">${sub(s.subtitle)}</p><div class="tabs" role="tablist" aria-label="${s.name} projects">${s.tabs.map((t, j) => `<button class="tab" role="tab" type="button" id="tab-${j}" data-t="${j}" aria-selected="${j === tab}" aria-controls="tabpanel" tabindex="${j === tab ? 0 : -1}">${t.name}</button>`).join('')}</div>`
+      : (s.subtitle ? `<p class="note" style="margin:4px 0 0">${sub(s.subtitle)}</p>` : '');
     el.style.setProperty('--st', s.color);
     el.innerHTML = `<p class="kick">${PIN}You are here · Station ${cur + 1} of ${N} · ${s.name}</p><h2 class="st">${s.title}</h2>${tabs}`
-      + `<div class="sum"><p class="sum-t">${sum}</p>${chips}${cta}</div>`
+      + `<div class="sum"><p class="sum-t">${sum}</p>${cta}</div>`
       + `<div class="bd" id="tabpanel"${s.tabs ? ` role="tabpanel" aria-labelledby="tab-${tab}"` : ''}>${content}</div>`
       + `<div class="nav"><button class="dt link" data-act="details" type="button" aria-haspopup="dialog">Details</button><button class="btn" data-act="prev" type="button" ${cur ? '' : 'disabled'}>Previous</button><button class="btn pri" data-act="next" type="button">${cur < N - 1 ? 'Next stop' : 'Ride again'}</button></div>`;
   };
@@ -36,7 +36,8 @@ export function mountPanel(el: HTMLElement, store: AppStore, stations: Station[]
   const fill = () => {
     if (!dlg || !pb || !pa) return;
     const st = store.getState(), { s, t, tech, body } = part(st), cur = st.station;
-    pb.innerHTML = `<p class="kick">Station ${cur + 1} of ${N} · ${s.name}</p><h3 id="pd-t">${t ? (t.detailTitle || t.name) : s.title}</h3>`
+    const ptabs = s.tabs ? `<div class="tabs pd-tabs" role="tablist" aria-label="${s.name} projects">${s.tabs.map((x, j) => `<button class="tab" role="tab" type="button" data-pt="${j}" aria-selected="${j === st.tab}" tabindex="${j === st.tab ? 0 : -1}">${x.name}</button>`).join('')}</div>` : '';
+    pb.innerHTML = `<p class="kick">Station ${cur + 1} of ${N} · ${s.name}</p>${ptabs}<h3 id="pd-t">${t ? (t.detailTitle || t.name) : s.title}</h3>`
       + (t ? `<p class="note">${s.title}${s.subtitle ? ' · ' + s.subtitle : ''}</p>` : s.subtitle ? `<p class="note">${s.subtitle}</p>` : '')
       + body + (tech.length ? `<p class="pd-tech">${tech.map(x => `<span class="chip">${x}</span>`).join('')}</p>` : '');
     pa.innerHTML = (t?.url ? `<a class="btn" href="${t.url}" target="_blank" rel="noopener">Visit site ↗</a>` : '')
@@ -45,6 +46,10 @@ export function mountPanel(el: HTMLElement, store: AppStore, stations: Station[]
   };
   const details = () => { if (!dlg) return; dlg.classList.add('side'); fill(); dlg.showModal(); pb?.parentElement?.scrollTo(0, 0); };
   dlg?.addEventListener('close', () => dlg.classList.remove('side'));
+  pb?.addEventListener('click', e => {
+    const j = targetOf(e)?.closest<HTMLElement>('[data-pt]')?.dataset.pt;
+    if (j !== undefined) { store.getState().setTab(+j); pb.querySelector<HTMLElement>(`[data-pt="${j}"]`)?.focus(); }
+  });
   pa?.addEventListener('click', e => {
     if (!dlg?.classList.contains('side')) return;
     const g = targetOf(e)?.closest<HTMLElement>('[data-go]')?.dataset.go;
