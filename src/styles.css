@@ -108,7 +108,7 @@ footer{border-top:1px solid var(--line)}
 .tix p .ride.arrived::before{background:var(--tomato);animation:none}
 @keyframes blink{50%{opacity:.2}}
 .tix{padding-bottom:16px}
-@media(prefers-reduced-motion:reduce){.stamp.next,.tix p .ride::before{animation:none}}
+@media(prefers-reduced-motion:reduce){.stamp.next,.tix p .ride::before,.otw i::after{animation:none}}
 
 /* page colours follow the sky of the map: light by day, warm at sunrise and sunset, dark at night */
 :root[data-sky=night]{color-scheme:dark}
@@ -295,11 +295,27 @@ footer.band{padding-block:24px}
 
 /* UI review fixes */
 /* intro card folds to one line away from the first stop */
-.title h1{transition:font-size .25s ease}
-.hero.compact .title{padding:10px 16px}
-.hero.compact .title h1{font-size:22px}
-.hero.compact .title .role{margin-top:2px;font-size:14px}
-.hero.compact .title p:not(.role){display:none}
+/* intro card: avatar, Open to work, headline; folds into a bar with Email and CV after the first stop */
+.title .who{display:flex;align-items:center;gap:14px}
+.title .who-t{flex:1;min-width:0}
+.title .av{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--jade),#18b48c);color:#fff;font:700 26px/1 'Be Vietnam Pro',system-ui,sans-serif;box-shadow:0 0 0 3px var(--panel),0 0 0 5px color-mix(in srgb,var(--jade) 35%,transparent);transition:width .25s ease,height .25s ease,font-size .25s ease}
+.title p.otw{display:inline-flex;align-items:center;gap:6px;margin:0 0 4px;padding:2px 10px 2px 8px;border-radius:999px;font:600 12px/1.6 'Be Vietnam Pro',system-ui,sans-serif;color:var(--jade-ink);background:color-mix(in srgb,var(--jade) 10%,transparent)}
+.otw i{position:relative;width:8px;height:8px;border-radius:50%;background:#1fbf6b}
+.otw i::after{content:"";position:absolute;inset:0;border-radius:50%;background:#1fbf6b;animation:otw 1.8s ease-out infinite}
+@keyframes otw{to{transform:scale(2.6);opacity:0}}
+.title .cname{display:none;margin:0;font:700 16px/1.3 'Be Vietnam Pro',system-ui,sans-serif;color:var(--ink)}
+.title .qa{display:none;margin:0;gap:6px;flex:none}
+.title .qa .btn{min-height:36px;padding:6px 14px;font-size:14px;border-width:1.5px}
+.title .lead-in{margin-top:8px}
+.hero.compact .title{padding:10px 12px 10px 10px;max-width:520px}
+.hero.compact .title .av{width:40px;height:40px;font-size:19px}
+.hero.compact .title p.otw{margin:0 0 2px;font-size:11px;padding:0 8px 0 6px}
+.hero.compact .title h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hero.compact .title .cname{display:block}
+.hero.compact .title .qa{display:flex}
+.hero.compact .title .role,.hero.compact .title .lead-in{display:none}
+@media(max-width:600px){.title .av{width:46px;height:46px;font-size:21px}.title .who{gap:10px}}
+@media(max-width:420px){.hero.compact .title .qa .btn{padding:6px 10px}}
 /* station card title is an h2 now, same size as before */
 .card h2.st{font-size:21px;line-height:1.15}
 /* 3D labels never read through the overlays */
@@ -311,7 +327,7 @@ footer.band{padding-block:24px}
 @media(min-width:480px){.btn.ico{width:auto;padding:0 16px 0 12px;gap:8px}.btn.ico .ico-t{display:inline}}
 @media(max-width:600px) and (min-width:480px){.btn.ico{min-height:40px;padding:0 12px 0 10px}}
 /* small phones: shorter label, intro trimmed to name and role, so the map keeps its height */
-@media(max-width:359px){.btn .full{display:none}.btn .short{display:inline}.title p:not(.role){display:none}.btns{gap:6px}.btn{padding:8px 12px}}
+@media(max-width:359px){.btn .full{display:none}.btn .short{display:inline}.title .lead-in{display:none}.btns{gap:6px}.btn{padding:8px 12px}}
 /* stacked layout on portrait tablets: the map takes about half the screen */
 @media(orientation:portrait) and (min-width:701px) and (max-width:1024px){.stage{height:55svh}.title{max-width:none}}
 /* hover feedback for pointer devices */

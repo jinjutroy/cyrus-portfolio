@@ -40,7 +40,13 @@ export function projectsOf(stations: Station[]) {
   return out.reverse();
 }
 
-export const introHTML = (p: Profile) => `<h1>${p.headline}</h1><p class="role">${p.role}</p><p>${p.intro}</p>`;
+/** intro card: avatar, "Open to work", headline, role and intro; away from the first stop it folds into a bar with Email and CV */
+export const introHTML = (p: Profile) => {
+  const first = (fact(p, 'Name').value || '').split(' ').pop() || '';
+  return `<div class="who"><span class="av" aria-hidden="true">${first.charAt(0)}</span><div class="who-t"><p class="otw"><i aria-hidden="true"></i>Open to work</p><h1>${p.headline}</h1><p class="cname">${first} · ${p.role.split(' · ')[0]}</p></div>`
+    + `<p class="qa"><a class="btn pri" href="${fact(p, 'Email').href}">Email</a><a class="btn" href="${fact(p, 'CV').href}"${ext}>CV</a></p></div>`
+    + `<p class="role">${p.role}</p><p class="lead-in">${p.intro}</p>`;
+};
 
 export const ctaHTML = (p: Profile) => `<a class="btn pri" href="${fact(p, 'Email').href}">Email me</a><a class="btn" href="${fact(p, 'CV').href}"${ext}>View CV (PDF)</a><a class="btn" href="${fact(p, 'LinkedIn').href}"${ext}>LinkedIn</a><a class="btn" href="${fact(p, 'GitHub').href}"${ext}>GitHub</a>`;
 
