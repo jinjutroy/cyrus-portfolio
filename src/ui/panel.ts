@@ -13,7 +13,8 @@ export function mountPanel(el: HTMLElement, store: AppStore, stations: Station[]
   let open = false;
   const render = ({ station: cur, tab }: AppState) => {
     const s = stations[cur];
-    const content = s.tabs ? s.tabs[tab].body : s.body ?? '';
+    const tech = (s.tabs ? s.tabs[tab].tech : s.tech) ?? [];
+    const content = (s.tabs ? s.tabs[tab].body : s.body ?? '') + (tech.length ? `<p class="note">${tech.join(', ')}</p>` : '');
     const tabs = s.tabs
       ? `<p class="note" style="margin:4px 0 0">${s.subtitle}</p><div class="tabs" role="tablist" aria-label="${s.name} projects">${s.tabs.map((t, j) => `<button class="tab" role="tab" type="button" id="tab-${j}" data-t="${j}" aria-selected="${j === tab}" aria-controls="tabpanel" tabindex="${j === tab ? 0 : -1}">${t.name}</button>`).join('')}</div>`
       : (s.subtitle ? `<p class="note" style="margin:4px 0 0">${s.subtitle}</p>` : '');

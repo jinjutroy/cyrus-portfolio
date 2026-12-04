@@ -10,6 +10,10 @@ export interface StationTab {
   /** listed under Top projects */
   project?: boolean;
   url?: string;
+  /** shown on the project card and in the details */
+  tech?: string[];
+  /** full name in Top projects, when the tab name is short */
+  detailTitle?: string;
 }
 
 export interface Station {
@@ -32,6 +36,9 @@ export interface Station {
   project?: boolean;
   summary?: string;
   url?: string;
+  tech?: string[];
+  /** name in Top projects (the station title is the job) */
+  projectTitle?: string;
 }
 
 export interface Fact {

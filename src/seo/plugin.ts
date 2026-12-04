@@ -41,6 +41,7 @@ export function seo(): Plugin {
         .replace('<!--seo:intro-->', R.introHTML(profile))
         .replace('<!--seo:summary-->', profile.summary)
         .replace('<!--seo:cta-->', R.ctaHTML(profile))
+        .replace('<!--seo:mail-->', R.mailHTML(profile))
         .replace('<!--seo:facts-->', R.factsHTML(profile))
         .replace('<!--seo:exp-->', R.experienceHTML(profile))
         .replace('<!--seo:proj-->', R.projectsHTML(stations))

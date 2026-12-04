@@ -38,24 +38,31 @@
 
 <section class="band" id="recruiters" aria-labelledby="rq">
  <div class="wrap hr">
-  <div>
+  <div class="hr-l">
    <h2 id="rq">Recruiter quick view</h2>
    <p class="lead" id="summary"><!--seo:summary--></p>
    <div class="cta-row" id="cta"><!--seo:cta--></div>
+   <p class="mail" id="mailrow"><!--seo:mail--></p>
    <p class="note" id="copied" aria-live="polite"></p>
    <dl class="facts" id="facts"><!--seo:facts--></dl>
-   <p class="note"><a href="#">Back to the ride ↑</a></p>
   </div>
-  <div>
+  <div class="hr-r">
    <h3 data-ic="line">Experience</h3>
    <ol class="exp" id="exp"><!--seo:exp--></ol>
-   <h3 data-ic="projects" style="margin-top:28px">Top projects</h3>
-   <div class="proj" id="proj"><!--seo:proj--></div>
-   <h3 data-ic="skills" style="margin-top:28px">Skills</h3>
-   <dl class="facts skills" id="skills"><!--seo:skills--></dl>
   </div>
  </div>
+ <div class="wrap extra">
+  <h3 data-ic="projects">Top projects <span class="sub">Click a card for the details</span></h3>
+  <div class="proj" id="proj"><!--seo:proj--></div>
+  <h3 data-ic="skills">Skills</h3>
+  <dl class="skills" id="skills"><!--seo:skills--></dl>
+  <p class="note back"><a href="#">Back to the ride ↑</a></p>
+ </div>
 </section>
+<dialog class="pd" id="pd" aria-labelledby="pd-t">
+ <div class="pd-in"><button class="pd-x" type="button" aria-label="Close details">×</button><div id="pd-body"></div>
+ <div class="cta-row" id="pd-act"></div></div>
+</dialog>
 <footer class="band"><div class="wrap foot" id="foot"><!--seo:foot--></div></footer>
 <script type="module" src="/src/main.ts"></script>
 </body>

@@ -25,33 +25,43 @@ export const MAPICONS: Record<string, string> = {
 };
 const fact = (profile: Profile, label: string): Partial<Fact> => profile.facts.find(f => f.label === label) || {};
 
-/** A project for the Top projects list: title, description, link, and the station (i) and tab (j) that tell its story. */
-export interface ProjectItem { t: string; d?: string; url?: string; i: number; j: number }
+/** A project for the Top projects list: title, company, years, one line, tech, details, and the station (i) and tab (j) that tell its story. */
+export interface ProjectItem { t: string; d?: string; url?: string; i: number; j: number; co: string; yrs: string; tech: string[]; body: string; color: string }
+
+const years = (s: Station) => { const y = (s.subtitle || '').match(/\d{4}|now/g) || []; return y.slice(0, 2).join(' – '); };
 
 export function projectsOf(stations: Station[]) {
   const out: ProjectItem[] = [];
   stations.forEach((s, i) => {
-    if (s.project) out.push({ t: s.title, d: s.summary, url: s.url, i, j: 0 });
-    (s.tabs || []).forEach((t, j) => { if (t.project) out.push({ t: `${s.name}: ${t.name}`, d: t.summary, url: t.url, i, j }); });
+    const base = { i, co: s.name, yrs: years(s), color: s.color };
+    if (s.project) out.push({ ...base, t: s.projectTitle || s.title, d: s.summary, url: s.url, j: 0, tech: s.tech || [], body: s.body || '' });
+    (s.tabs || []).forEach((t, j) => { if (t.project) out.push({ ...base, t: t.detailTitle || t.name, d: t.summary, url: t.url, j, tech: t.tech || [], body: t.body }); });
   });
   return out.reverse();
 }
 
 export const introHTML = (p: Profile) => `<h1>${p.headline}</h1><p class="role">${p.role}</p><p>${p.intro}</p>`;
 
-export const ctaHTML = (p: Profile) => `<a class="btn pri" href="${fact(p, 'Email').href}">Email me</a><a class="btn" href="${fact(p, 'CV').href}"${ext}>View CV (PDF)</a><a class="btn" href="${fact(p, 'LinkedIn').href}"${ext}>LinkedIn</a><button class="btn" id="copy" type="button">Copy email</button>`;
+export const ctaHTML = (p: Profile) => `<a class="btn pri" href="${fact(p, 'Email').href}">Email me</a><a class="btn" href="${fact(p, 'CV').href}"${ext}>View CV (PDF)</a><a class="btn" href="${fact(p, 'LinkedIn').href}"${ext}>LinkedIn</a><a class="btn" href="${fact(p, 'GitHub').href}"${ext}>GitHub</a>`;
 
-export const factsHTML = (p: Profile) => p.facts.map(f =>
-  `<dt>${MAPICONS[f.label] || ''}${f.label}</dt><dd${f.email ? ' id="mail"' : ''}>${f.href ? `<a href="${f.href}"${/^https?:/.test(f.href) ? ext : ''}>${f.value}</a>` : f.value}</dd>`).join('');
+/** contact facts are already buttons above, so the quick view lists only the facts a recruiter screens for */
+const SHOWN = ['Now', 'Experience', 'Location', 'Education', 'Languages'];
+export const factsHTML = (p: Profile) => p.facts.filter(f => SHOWN.includes(f.label)).map(f =>
+  `<div><dt>${MAPICONS[f.label] || ''}${f.label}</dt><dd>${f.value}</dd></div>`).join('');
 
-export const skillsHTML = (p: Profile) => p.skillGroups.map(g => `<dt>${g.name}</dt><dd>${g.items.map(x => `<span class="chip">${x}</span>`).join('')}</dd>`).join('');
+export const mailHTML = (p: Profile) => `<span>${fact(p, 'Email').value}</span><button class="link" id="copy" type="button">Copy email</button>`;
 
+export const skillsHTML = (p: Profile) => p.skillGroups.map(g => `<div><dt>${g.name}</dt><dd>${g.items.map(x => `<span class="chip">${x}</span>`).join('')}</dd></div>`).join('');
+
+const PINI = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>';
 export const experienceHTML = (p: Profile) => p.experience.map(e =>
-  `<li${e.end ? '' : ' class="now"'}><p class="when"><time datetime="${e.start}">${e.dates.split(' to ')[0]}</time> to ${e.end ? `<time datetime="${e.end}">${e.dates.split(' to ')[1]}</time>` : 'now'}</p><h4>${e.title} <span>· ${e.company}</span></h4><p>${e.summary}</p><button class="link" type="button" data-i="${e.station}" data-j="${e.tab || 0}">See on the map</button></li>`).join('')
+  `<li${e.end ? '' : ' class="now"'}><p class="when"><span class="d"><time datetime="${e.start}">${e.dates.split(' to ')[0]}</time> to ${e.end ? `<time datetime="${e.end}">${e.dates.split(' to ')[1]}</time>` : 'now'}</span><button class="link map" type="button" data-i="${e.station}" data-j="${e.tab || 0}">${PINI}On the map</button></p><h4>${e.title} <span>· ${e.company}</span></h4><p>${e.summary}</p></li>`).join('')
   + `<li class="edu"><p class="when">${p.education.dates}</p><h4>${p.education.field} <span>· ${p.education.school}</span></h4></li>`;
 
-export const projectsHTML = (stations: Station[]) => projectsOf(stations).map(x =>
-  `<article><b>${x.url ? `<a href="${x.url}"${ext}>${x.t}</a>` : x.t}</b><p>${x.d}</p><button class="link" type="button" data-i="${x.i}" data-j="${x.j}">See on the map</button></article>`).join('');
+/** small cards with what a recruiter scans (name, company, years, one line, stack); the full story opens in a dialog */
+export const projectsHTML = (stations: Station[]) => projectsOf(stations).map((x, k) =>
+  `<article style="--c:${x.color}"><button class="pc" type="button" data-p="${k}" aria-haspopup="dialog"><span class="pc-co">${x.co} · ${x.yrs}</span><b>${x.t}</b><span class="pc-d">${x.d}</span><span class="pc-tech">${x.tech.slice(0, 3).map(t => `<span class="chip">${t}</span>`).join('')}</span><span class="pc-more">Details →</span></button>`
+  + `<div class="pd-src" hidden data-i="${x.i}" data-j="${x.j}" data-url="${x.url || ''}"><p class="kick">${x.co} · ${x.yrs}</p><h3>${x.t}</h3>${x.body}${x.tech.length ? `<p class="pd-tech">${x.tech.map(t => `<span class="chip">${t}</span>`).join('')}</p>` : ''}</div></article>`).join('');
 
 export const footerHTML = (p: Profile) => `
    <div class="thanks"><span class="tk" aria-hidden="true">Y</span><div><h2>Thanks for riding along</h2><p>Thank you for taking the time to look through my portfolio and CV. If the next stop could be your team, I would love to hear from you.</p></div></div>
