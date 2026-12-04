@@ -17,6 +17,7 @@ import { buildStreets } from './streets.js';
 import { buildParks } from './parks.js';
 import { buildPatrol } from './patrol.js';
 import { createFader } from './fader.js';
+import { buildJunction } from './junction.js';
 import type * as THREE from 'three';
 import type { Ctx } from './ctx.js';
 import type { AppStore } from '../state/store.js';
@@ -49,6 +50,7 @@ export function createScene(canvas: HTMLCanvasElement, store: AppStore, stations
   ctx.train = buildTrain(ctx);
   const sky = buildSky(ctx, store, heroEl);
   buildHorizon(ctx);
+  const junction = buildJunction(ctx); // no random numbers: safe after everything else
   const camera = createCamera(ctx, store, N);
   camera.bind(stationsView.picks);
   ctx.view = camera.v; // labels read the zoom so they do not balloon when zoomed in
@@ -129,6 +131,7 @@ export function createScene(canvas: HTMLCanvasElement, store: AppStore, stations
       if (m.dir > 0 && i !== s.station && !s.visited.has(i) && ctx.SU[i] > m.s0 && ctx.SU[i] <= m.pos + 1e-6) { store.setState({ visited: new Set(store.getState().visited).add(i) }); break; }
     }
     if (riding) { const rp = Math.round(Math.max(0, Math.min(1, (m.pos - m.s0) / ((m.target - m.s0) || 1))) * 100) / 100; if (rp !== s.rideP) store.setState({ rideP: rp }); }
+    junction.update(rdt, cur === N - 1 && m.pos >= ctx.SU[N - 1] - 1e-3);
     stationsView.update(now, cur, s.cabView);
     camera.update(rdt, dt);
     sky.update(now);
